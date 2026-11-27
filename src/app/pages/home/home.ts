@@ -3,6 +3,8 @@ import { RouterLink } from '@angular/router';
 import { LucideArrowRight, LucideCheck, LucideCirclePlay } from '@lucide/angular';
 import { Button } from '../../shared/ui/button';
 import { Section } from '../../shared/ui/section';
+import { About } from './about';
+import { Faq } from './faq';
 import { HeroPreview } from './hero-preview';
 import { HowItWorks } from './how-it-works';
 
@@ -14,6 +16,8 @@ import { HowItWorks } from './how-it-works';
     Section,
     HeroPreview,
     HowItWorks,
+    About,
+    Faq,
     LucideArrowRight,
     LucideCheck,
     LucideCirclePlay,
@@ -93,6 +97,8 @@ import { HowItWorks } from './how-it-works';
     </section>
 
     <app-how-it-works />
+    <app-about />
+    <app-faq />
 
     <section appSection tone="mist" aria-labelledby="next-heading">
       <div class="mx-auto max-w-2xl text-center">
@@ -101,10 +107,13 @@ import { HowItWorks } from './how-it-works';
           Start with what you have. Education, projects, or full experience — you choose the first
           step.
         </p>
-        <a appButton size="lg" class="mt-8" routerLink="/start">
-          Start creating my CV
-          <svg lucideArrowRight aria-hidden="true" [size]="18"></svg>
-        </a>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a appButton size="lg" routerLink="/start">
+            Start creating my CV
+            <svg lucideArrowRight aria-hidden="true" [size]="18"></svg>
+          </a>
+          <a appButton variant="secondary" size="lg" routerLink="/sign-up">Create account</a>
+        </div>
       </div>
     </section>
   `,

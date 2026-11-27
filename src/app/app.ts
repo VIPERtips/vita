@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SiteFooter } from './shared/layout/site-footer';
 import { SiteHeader } from './shared/layout/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader],
+  imports: [RouterOutlet, SiteHeader, SiteFooter],
   template: `
     <a
       href="#main"
@@ -17,6 +18,7 @@ import { SiteHeader } from './shared/layout/site-header';
       <main id="main" class="flex-1" tabindex="-1">
         <router-outlet />
       </main>
+      <app-site-footer />
     </div>
   `,
 })

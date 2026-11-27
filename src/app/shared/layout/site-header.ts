@@ -1,9 +1,15 @@
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, PLATFORM_ID, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { LucideMenu, LucideX, LucideArrowRight } from '@lucide/angular';
+import { LucideArrowRight, LucideMenu, LucideX } from '@lucide/angular';
+import {
+  ClerkSignedInDirective,
+  ClerkSignedOutDirective,
+  ClerkUserButtonComponent,
+} from 'ngx-clerk';
 import { filter } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { Logo } from '../ui/logo';
@@ -16,7 +22,19 @@ interface NavItem {
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, LucideMenu, LucideX, LucideArrowRight, Button, Container, Logo],
+  imports: [
+    RouterLink,
+    NgTemplateOutlet,
+    LucideMenu,
+    LucideX,
+    LucideArrowRight,
+    Button,
+    Container,
+    Logo,
+    ClerkSignedInDirective,
+    ClerkSignedOutDirective,
+    ClerkUserButtonComponent,
+  ],
   template: `
     <header class="border-b border-line">
       <app-container>
@@ -36,10 +54,7 @@ interface NavItem {
           </nav>
 
           <div class="ms-auto hidden items-center gap-3 sm:flex">
-            <a appButton routerLink="/start">
-              Get started
-              <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
-            </a>
+            <ng-container *ngTemplateOutlet="authActions; context: { mobile: false }" />
           </div>
 
           <button
@@ -74,14 +89,55 @@ interface NavItem {
                 {{ item.label }}
               </a>
             }
-            <a appButton class="w-full" routerLink="/start" (click)="close()">
-              Get started
-              <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
-            </a>
+            <ng-container *ngTemplateOutlet="authActions; context: { mobile: true }" />
           </nav>
         </div>
       </app-container>
     </header>
+
+    <ng-template #authActions let-mobile="mobile">
+      @if (clerkConfigured) {
+        <ng-container *clerkSignedOut>
+          <a
+            class="inline-flex min-h-11 items-center text-sm font-semibold text-navy no-underline hover:text-green-ink"
+            routerLink="/sign-in"
+            (click)="close()"
+          >
+            Sign in
+          </a>
+          <a appButton [class]="mobile ? 'w-full' : ''" routerLink="/sign-up" (click)="close()">
+            Get started
+            <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
+          </a>
+        </ng-container>
+        <ng-container *clerkSignedIn>
+          <a
+            class="inline-flex min-h-11 items-center text-sm font-semibold text-navy no-underline hover:text-green-ink"
+            routerLink="/account"
+            (click)="close()"
+          >
+            Account
+          </a>
+          <a appButton [class]="mobile ? 'w-full' : ''" routerLink="/start" (click)="close()">
+            Start a CV
+            <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
+          </a>
+          <clerk-user-button />
+        </ng-container>
+      } @else {
+        <a
+          class="inline-flex min-h-11 items-center text-sm font-semibold text-navy no-underline hover:text-green-ink"
+          routerLink="/sign-in"
+          (click)="close()"
+        >
+          Sign in
+        </a>
+        <a appButton [class]="mobile ? 'w-full' : ''" routerLink="/start" (click)="close()">
+          Get started
+          <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
+        </a>
+      }
+    </ng-template>
   `,
   host: {
     class: 'sticky top-0 z-40 block bg-surface/95 backdrop-blur-md',
@@ -95,9 +151,12 @@ export class SiteHeader {
   private readonly nav = viewChild<ElementRef<HTMLElement>>('nav');
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
+  protected readonly clerkConfigured = Boolean(environment.clerkPublishableKey);
   protected readonly open = signal(false);
   protected readonly links: readonly NavItem[] = [
     { label: 'How it works', href: '/#how-it-works', fragment: true },
+    { label: 'About', href: '/#about', fragment: true },
+    { label: 'FAQ', href: '/#faq', fragment: true },
     { label: 'Start a CV', href: '/start' },
   ];
   protected readonly openNavClass =

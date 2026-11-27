@@ -25,8 +25,10 @@ Primary buttons use white text on `green`. That meets the large-text contrast mi
 
 ## Routes
 
-- `/` — hero, How It Works, short next-step CTA
+- `/` — hero, How It Works, About, FAQ, next-step CTA
 - `/start` — two-step create entry, then a session summary
+- `/sign-in`, `/sign-up`, `/account` — Clerk auth (see `docs/auth.md`)
+- `/privacy`, `/terms` — legal drafts for review
 
 ## Motion
 
