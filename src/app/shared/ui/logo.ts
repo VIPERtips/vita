@@ -8,7 +8,8 @@ import { LucideLayers } from '@lucide/angular';
   template: `
     <a
       routerLink="/"
-      class="inline-flex min-h-11 items-center gap-2.5 text-[1.35rem] font-bold tracking-[-0.04em] text-navy no-underline"
+      class="inline-flex min-h-11 items-center gap-2.5 text-[1.35rem] font-bold tracking-[-0.04em] no-underline"
+      [class]="tone() === 'light' ? 'text-paper' : 'text-navy'"
       [attr.aria-label]="label()"
     >
       <span
@@ -24,4 +25,5 @@ import { LucideLayers } from '@lucide/angular';
 })
 export class Logo {
   readonly label = input('CV Studio home');
+  readonly tone = input<'default' | 'light'>('default');
 }

@@ -4,11 +4,11 @@ Applies when working under `src/app`. Coding standards stay in the root `AGENTS.
 
 ## Current phase
 
-Phase 1 landing completion plus Clerk auth shell.
+Phase 1 landing completion plus Clerk auth shell, plus an approved pricing *preview* section.
 
-Includes homepage hero, How It Works, About, FAQ, footer, Privacy/Terms drafts, `/start`, and Clerk sign-in/sign-up/account via `ngx-clerk`.
+Includes homepage hero, How It Works, About, Pricing (hypotheses only), FAQ, footer, Privacy/Terms drafts, `/start`, and Clerk sign-in/sign-up/account via `ngx-clerk`.
 
-Do not add pricing, full CV editor, backend profile storage, billing, or admin unless asked.
+Do not add checkout, billing, full CV editor, backend profile storage, or admin unless asked.
 
 ## Auth
 
@@ -21,6 +21,7 @@ Do not add pricing, full CV editor, backend profile storage, billing, or admin u
 
 - Describe the product without promising a workflow that is not built.
 - Primary create CTA goes to `/start`. Account CTA goes to Clerk routes when configured.
+- Pricing copy must stay labelled as proposed / preview. No checkout until Phase 8.
 - Do not invent employers, metrics, company logos, or final legal text. Privacy/Terms are drafts.
 - Sample CV preview names are placeholders, not real people.
 - No emoji in the interface. Use a Lucide icon only when it adds meaning.

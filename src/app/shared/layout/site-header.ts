@@ -106,7 +106,7 @@ interface NavItem {
             Sign in
           </a>
           <a appButton [class]="mobile ? 'w-full' : ''" routerLink="/sign-up" (click)="close()">
-            Get started
+            Get started free
             <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
           </a>
         </ng-container>
@@ -156,8 +156,8 @@ export class SiteHeader {
   protected readonly links: readonly NavItem[] = [
     { label: 'How it works', href: '/#how-it-works', fragment: true },
     { label: 'About', href: '/#about', fragment: true },
+    { label: 'Pricing', href: '/#pricing', fragment: true },
     { label: 'FAQ', href: '/#faq', fragment: true },
-    { label: 'Start a CV', href: '/start' },
   ];
   protected readonly openNavClass =
     'fixed inset-x-0 top-20 z-20 flex flex-col gap-2 border-b border-line bg-paper px-5 py-4';

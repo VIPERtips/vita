@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
 import { SiteFooter } from './shared/layout/site-footer';
 import { SiteHeader } from './shared/layout/site-header';
 
@@ -14,12 +16,32 @@ import { SiteHeader } from './shared/layout/site-header';
       Skip to content
     </a>
     <div class="flex min-h-dvh flex-col">
-      <app-site-header />
+      @if (showShell()) {
+        <app-site-header />
+      }
       <main id="main" class="flex-1" tabindex="-1">
         <router-outlet />
       </main>
-      <app-site-footer />
+      @if (showShell()) {
+        <app-site-footer />
+      }
     </div>
   `,
 })
-export class App {}
+export class App {
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  protected readonly showShell = computed(() => {
+    const path = this.url().split('?')[0] ?? '';
+    return !(path.startsWith('/sign-in') || path.startsWith('/sign-up'));
+  });
+}

@@ -26,6 +26,6 @@ export class Section {
       navy: 'bg-navy text-paper',
     }[this.tone()];
 
-    return `py-16 sm:py-24 ${tone}`;
+    return `py-20 sm:py-28 ${tone}`;
   });
 }
