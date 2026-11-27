@@ -1,5 +1,15 @@
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+## Product context
+
+Coding standards in this file apply to every change. Product scope, phase gates, and visual direction do not live here.
+
+Before changing UI, copy, or behaviour, read:
+
+- `docs/plan.md` — build order. Implement the current phase only.
+- `docs/product.md` — product source of truth. Later phases are direction, not permission to build.
+- `src/app/AGENTS.md` — current phase, visual rules, and component conventions.
+
 ## TypeScript Best Practices
 
 - Use strict type checking

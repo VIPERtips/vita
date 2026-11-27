@@ -1,0 +1,281 @@
+import { Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import {
+  LucideArrowRight,
+  LucideCheck,
+  LucideFileText,
+  LucideLeaf,
+  LucideSparkles,
+  LucideUser,
+} from '@lucide/angular';
+import { Button } from '../../shared/ui/button';
+import { Control, Field } from '../../shared/ui/field';
+import { Section } from '../../shared/ui/section';
+import { TextLink } from '../../shared/ui/text-link';
+
+interface PathOption {
+  label: string;
+  hint: string;
+  icon: 'file' | 'leaf' | 'user' | 'spark';
+}
+
+@Component({
+  selector: 'app-start',
+  imports: [
+    FormsModule,
+    RouterLink,
+    Button,
+    Field,
+    Control,
+    Section,
+    TextLink,
+    LucideArrowRight,
+    LucideCheck,
+    LucideFileText,
+    LucideLeaf,
+    LucideSparkles,
+    LucideUser,
+  ],
+  template: `
+    <section
+      appSection
+      tone="surface"
+      class="min-h-[calc(100dvh-5rem)]"
+      aria-labelledby="start-heading"
+    >
+      <div class="mx-auto max-w-lg">
+        <div class="mb-8 grid grid-cols-2 gap-3" aria-label="Progress">
+          @for (label of steps; track label; let i = $index) {
+            <div>
+              <div
+                class="h-1 rounded-full transition-colors"
+                [class]="step() > i ? 'bg-green' : 'bg-line'"
+              ></div>
+              <p
+                class="mt-2 text-xs font-medium"
+                [class]="step() > i ? 'text-green-ink' : 'text-muted'"
+              >
+                {{ label }}
+              </p>
+            </div>
+          }
+        </div>
+
+        @if (step() === 1) {
+          <div class="animate-rise">
+            <p class="text-sm font-semibold tracking-wider text-green-ink uppercase">
+              Step 01 / 02
+            </p>
+            <h1 id="start-heading" class="type-title mt-4 text-balance">
+              Where are you in your journey?
+            </h1>
+            <p class="mt-3 text-sm leading-7 text-muted">
+              Pick the closest match. You can change this later.
+            </p>
+
+            <div class="mt-7 space-y-3" role="radiogroup" aria-label="Career stage">
+              @for (option of paths; track option.label) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="flex min-h-20 w-full items-center gap-3 rounded-panel border px-4 py-3 text-left transition-colors"
+                  [class]="
+                    path() === option.label
+                      ? 'border-green bg-green-soft'
+                      : 'border-line bg-paper hover:border-green/50'
+                  "
+                  [attr.aria-checked]="path() === option.label"
+                  (click)="path.set(option.label)"
+                >
+                  <span
+                    class="flex size-10 shrink-0 items-center justify-center rounded-control bg-green-soft text-green-ink"
+                  >
+                    @switch (option.icon) {
+                      @case ('file') {
+                        <svg lucideFileText aria-hidden="true" [size]="20"></svg>
+                      }
+                      @case ('leaf') {
+                        <svg lucideLeaf aria-hidden="true" [size]="20"></svg>
+                      }
+                      @case ('user') {
+                        <svg lucideUser aria-hidden="true" [size]="20"></svg>
+                      }
+                      @case ('spark') {
+                        <svg lucideSparkles aria-hidden="true" [size]="20"></svg>
+                      }
+                    }
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-semibold">{{ option.label }}</span>
+                    <span class="mt-1 block text-sm text-muted">{{ option.hint }}</span>
+                  </span>
+                  <span
+                    class="flex size-5 shrink-0 items-center justify-center rounded-full border"
+                    [class]="
+                      path() === option.label ? 'border-green bg-green text-white' : 'border-line'
+                    "
+                    aria-hidden="true"
+                  >
+                    @if (path() === option.label) {
+                      <svg lucideCheck [size]="12"></svg>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+
+            <button appButton class="mt-7 w-full" type="button" (click)="goBasics()">
+              Continue
+              <svg lucideArrowRight aria-hidden="true" [size]="17"></svg>
+            </button>
+          </div>
+        } @else if (step() === 2) {
+          <div class="animate-rise">
+            <p class="text-sm font-semibold tracking-wider text-green-ink uppercase">
+              Step 02 / 02
+            </p>
+            <h1 id="start-heading" class="type-title mt-4 text-balance">A few basics.</h1>
+            <p class="mt-3 text-sm leading-7 text-muted">
+              Only what you want on a CV. You can edit everything later.
+            </p>
+
+            <form class="mt-7 space-y-5" (ngSubmit)="finish()">
+              <app-field label="Full name" controlId="full-name">
+                <input
+                  id="full-name"
+                  appControl
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  [ngModel]="fullName()"
+                  (ngModelChange)="fullName.set($event)"
+                />
+              </app-field>
+
+              <app-field
+                label="Target role"
+                controlId="target-role"
+                hint="Optional. Example: Graduate software engineer."
+              >
+                <input
+                  id="target-role"
+                  appControl
+                  name="targetRole"
+                  type="text"
+                  aria-describedby="target-role-hint"
+                  [ngModel]="targetRole()"
+                  (ngModelChange)="targetRole.set($event)"
+                />
+              </app-field>
+
+              <button appButton class="w-full" type="submit" [disabled]="!canFinish()">
+                Open my draft
+                <svg lucideArrowRight aria-hidden="true" [size]="17"></svg>
+              </button>
+            </form>
+
+            <button
+              type="button"
+              class="mt-4 inline-flex min-h-11 text-sm text-muted"
+              (click)="step.set(1)"
+            >
+              ← Previous step
+            </button>
+          </div>
+        } @else {
+          <div class="animate-rise">
+            <p class="text-sm font-semibold tracking-wider text-green-ink uppercase">You’re in</p>
+            <h1 id="start-heading" class="type-title mt-4 text-balance">
+              {{ greeting() }}
+            </h1>
+            <p class="mt-4 text-base leading-8 text-muted">
+              Your starting point is saved for this browser session. The full CV editor is next —
+              for now, you have a clear path and the basics ready.
+            </p>
+
+            <div class="mt-7 space-y-3 rounded-panel border border-line bg-paper p-5 text-sm">
+              <p><span class="font-semibold">Path:</span> {{ path() }}</p>
+              <p><span class="font-semibold">Name:</span> {{ fullName() }}</p>
+              @if (targetRole()) {
+                <p><span class="font-semibold">Target role:</span> {{ targetRole() }}</p>
+              }
+            </div>
+
+            <p class="mt-6 rounded-panel bg-green-soft p-4 text-sm leading-7 text-green-ink">
+              Preview only. Nothing is stored on a server yet. Refreshing this page clears the
+              session.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a appButton routerLink="/">Back to homepage</a>
+              <button appButton variant="secondary" type="button" (click)="reset()">
+                Start again
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (step() < 3) {
+          <p class="mt-10">
+            <a appTextLink routerLink="/">← Back to homepage</a>
+          </p>
+        }
+      </div>
+    </section>
+  `,
+})
+export class Start {
+  protected readonly steps = ['Your journey', 'The basics'] as const;
+  protected readonly step = signal(1);
+  protected readonly path = signal('Working professional');
+  protected readonly fullName = signal('');
+  protected readonly targetRole = signal('');
+
+  protected readonly paths: readonly PathOption[] = [
+    {
+      label: 'Student / attachment seeker',
+      hint: 'Start with learning and potential',
+      icon: 'file',
+    },
+    {
+      label: 'Recent graduate',
+      hint: 'Turn your qualification into a first step',
+      icon: 'leaf',
+    },
+    {
+      label: 'Working professional',
+      hint: 'Bring your experience into focus',
+      icon: 'user',
+    },
+    {
+      label: 'Career changer',
+      hint: 'Find the thread to your next direction',
+      icon: 'spark',
+    },
+  ];
+
+  protected readonly canFinish = computed(() => this.fullName().trim().length > 1);
+  protected readonly greeting = computed(() => {
+    const first = this.fullName().trim().split(/\s+/)[0];
+    return first ? `${first}, your draft is ready to grow.` : 'Your draft is ready to grow.';
+  });
+
+  protected goBasics(): void {
+    this.step.set(2);
+  }
+
+  protected finish(): void {
+    if (!this.canFinish()) {
+      return;
+    }
+    this.step.set(3);
+  }
+
+  protected reset(): void {
+    this.step.set(1);
+    this.fullName.set('');
+    this.targetRole.set('');
+  }
+}

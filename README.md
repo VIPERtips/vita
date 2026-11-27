@@ -1,4 +1,6 @@
-# CvStudio
+# CV Studio
+
+Career-document workspace. The product specification is `docs/product.md`. The build order is `docs/plan.md`. Current work is Phase 0: foundation, shared UI, and the homepage hero.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
