@@ -1,7 +1,7 @@
 
 import { Component, computed, input } from '@angular/core';
 
-export type CvPaperVariant = 0 | 1 | 2;
+export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
 
 @Component({
   selector: 'app-cv-paper',
@@ -410,7 +410,92 @@ export type CvPaperVariant = 0 | 1 | 2;
         </div>
       </article>
     }
+
+    @if (variant() === 3) {
+      <article class="flex h-full flex-col overflow-hidden bg-white text-[#172033]">
+        <header class="bg-navy px-[8%] py-[8%] text-white">
+          <p class="text-[0.4rem] font-semibold tracking-[0.18em] text-green-bright uppercase">
+            Curriculum vitae
+          </p>
+          <h2 class="mt-2 text-[1.15rem] font-extrabold leading-none tracking-[-0.04em]">
+            {{ name() }}
+          </h2>
+          <p class="mt-2 text-[0.48rem] text-[#c8d4c4]">{{ role() }} · Harare</p>
+        </header>
+        <div class="grid flex-1 grid-cols-[38%_62%]">
+          <aside class="bg-[#f4f7f2] px-[10%] py-[8%]">
+            <h3 class="text-[0.42rem] font-bold tracking-[0.14em] text-green-ink uppercase">Skills</h3>
+            <ul class="mt-3 space-y-1.5">
+              @for (skill of skills; track skill) {
+                <li class="text-[0.42rem] leading-snug text-[#3d4a44]">{{ skill }}</li>
+              }
+            </ul>
+            <h3 class="mt-5 text-[0.42rem] font-bold tracking-[0.14em] text-green-ink uppercase">
+              Contact
+            </h3>
+            <p class="mt-2 text-[0.4rem] leading-relaxed text-[#526056]">
+              sample&#64;email.com<br />
+              +263 77 123 4567
+            </p>
+          </aside>
+          <div class="px-[8%] py-[8%]">
+            <h3 class="text-[0.42rem] font-bold tracking-[0.14em] text-green-ink uppercase">
+              Experience
+            </h3>
+            <div class="mt-3 space-y-3">
+              @for (job of experiences; track job.company) {
+                <div>
+                  <p class="text-[0.5rem] font-bold">{{ job.title }}</p>
+                  <p class="text-[0.4rem] text-green-ink">{{ job.company }} · {{ job.period }}</p>
+                </div>
+              }
+            </div>
+            <h3 class="mt-4 text-[0.42rem] font-bold tracking-[0.14em] text-green-ink uppercase">
+              Education
+            </h3>
+            <p class="mt-2 text-[0.46rem] font-semibold">BSc Business Management Systems</p>
+            <p class="text-[0.4rem] text-[#667085]">University of Zimbabwe · 2023 — 2027</p>
+          </div>
+        </div>
+      </article>
+    }
+
+    @if (variant() === 4) {
+      <article class="h-full overflow-hidden bg-white text-[#172033]">
+        <header class="px-[10%] pt-[12%]">
+          <h2 class="font-display text-[1.55rem] leading-[0.95] font-medium tracking-[-0.04em]">
+            {{ name() }}
+          </h2>
+          <div class="mt-4 h-1 w-12 rounded-full bg-green"></div>
+          <p class="mt-4 text-[0.5rem] font-semibold tracking-[0.16em] text-green-ink uppercase">
+            {{ role() }}
+          </p>
+          <p class="mt-3 max-w-[16rem] text-[0.46rem] leading-relaxed text-[#667085]">
+            {{ profile }}
+          </p>
+        </header>
+        <div class="mt-6 space-y-4 px-[10%]">
+          @for (job of experiences; track job.company) {
+            <div class="border-t border-[#e7eee4] pt-3">
+              <div class="flex items-baseline justify-between gap-3">
+                <p class="text-[0.52rem] font-bold">{{ job.title }}</p>
+                <p class="text-[0.38rem] text-[#8490a0]">{{ job.period }}</p>
+              </div>
+              <p class="mt-1 text-[0.42rem] text-green-ink">{{ job.company }}</p>
+            </div>
+          }
+          <div class="border-t border-[#e7eee4] pt-3">
+            <p class="text-[0.42rem] font-bold tracking-[0.14em] text-green-ink uppercase">Education</p>
+            <p class="mt-2 text-[0.48rem] font-semibold">BSc Business Management Systems</p>
+            <p class="text-[0.4rem] text-[#667085]">University of Zimbabwe</p>
+          </div>
+        </div>
+      </article>
+    }
   `,
+  host: {
+    class: 'block h-full',
+  },
 })
 export class CvPaper {
   readonly variant = input<CvPaperVariant>(0);

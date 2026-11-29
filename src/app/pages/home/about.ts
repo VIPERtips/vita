@@ -27,9 +27,9 @@ interface Audience {
       <div class="relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div>
           <p class="type-kicker text-green-ink">Built for real applications</p>
-          <h2 id="about-heading" class="type-title mt-4 text-balance">
+          <h1 id="about-heading" class="type-title mt-4 text-balance">
             Career documents that stay true to your experience.
-          </h2>
+          </h1>
           <p class="mt-6 max-w-md text-base leading-8 text-muted">
             Vita is for people applying to real opportunities in Zimbabwe and beyond. You bring
             the facts. We help you shape them — never invent them.

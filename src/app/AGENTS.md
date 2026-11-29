@@ -4,9 +4,9 @@ Applies when working under `src/app`. Coding standards stay in the root `AGENTS.
 
 ## Current phase
 
-Phase 1 landing completion plus Clerk auth shell, plus an approved pricing *preview* section.
+Phase 1 landing plus Clerk auth shell, plus an approved pricing preview page.
 
-Includes homepage hero, How It Works, About, Pricing (hypotheses only), FAQ, footer, Privacy/Terms drafts, `/start`, and Clerk sign-in/sign-up/account via `ngx-clerk`.
+The homepage is a short hero, a large swipeable CV layout section, then How Vita works. Templates, About us, and Pricing are their own routes. FAQ sits in the footer. Primary create CTA is “Build your profile” and goes to `/start`.
 
 Do not add checkout, billing, full CV editor, backend profile storage, or admin unless asked.
 
@@ -33,7 +33,7 @@ Tokens live in `src/styles.css`. Use them through Tailwind utilities.
 - Page background is soft white (`surface`). Navy is for text and structure.
 - Green is the action colour. Primary buttons use `bg-green` with white text.
 - Plus Jakarta Sans is the UI typeface.
-- Sticky header lives on the `app-site-header` host.
+- Sticky pill navigation lives on the `app-site-header` host.
 - Respect `prefers-reduced-motion` and global focus styles.
 
 ## Components

@@ -1,6 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import {
   LucideArrowRight,
   LucideCheck,
@@ -10,6 +12,7 @@ import {
   LucideUser,
 } from '@lucide/angular';
 import { Button } from '../../shared/ui/button';
+import { cvTemplates } from '../../shared/cv-templates';
 import { Control, Field } from '../../shared/ui/field';
 import { TextLink } from '../../shared/ui/text-link';
 
@@ -55,7 +58,7 @@ interface PathOption {
           ></div>
           <div class="relative flex w-full max-w-md flex-col justify-between">
             <div>
-              <p class="type-kicker text-green-bright">Start a CV</p>
+              <p class="type-kicker text-green-bright">Build your profile</p>
               <p class="mt-6 font-display text-4xl leading-[1.05] tracking-tight">
                 Two short steps.<br />
                 Then a draft you can grow.
@@ -113,6 +116,13 @@ interface PathOption {
                 </div>
               }
             </div>
+
+            @if (chosen(); as template) {
+              <p class="mb-6 rounded-[1rem] bg-green-soft px-4 py-3 text-sm leading-6 text-green-ink">
+                You opened {{ template.name }}. This visit remembers the choice. The editor that
+                applies the layout comes later — start with your path below.
+              </p>
+            }
 
             @if (step() === 1) {
               <div class="animate-rise">
@@ -293,6 +303,13 @@ interface PathOption {
   `,
 })
 export class Start {
+  private readonly route = inject(ActivatedRoute);
+  protected readonly chosen = toSignal(
+    this.route.queryParamMap.pipe(
+      map((params) => cvTemplates.find((item) => item.id === params.get('template')) ?? null),
+    ),
+    { initialValue: null },
+  );
   protected readonly steps = ['Your journey', 'The basics'] as const;
   protected readonly step = signal(1);
   protected readonly path = signal('Working professional');

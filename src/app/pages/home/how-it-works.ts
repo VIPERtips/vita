@@ -1,141 +1,99 @@
-import { Component } from '@angular/core';
-import { LucideFileText, LucidePencilLine, LucideTarget } from '@lucide/angular';
+import { Component, signal } from '@angular/core';
+import { LucidePlay } from '@lucide/angular';
 import { Section } from '../../shared/ui/section';
 
 interface Step {
   number: string;
   title: string;
   text: string;
-  icon: 'file' | 'edit' | 'target';
-  visual: string;
 }
 
 @Component({
   selector: 'app-how-it-works',
-  imports: [Section, LucideFileText, LucidePencilLine, LucideTarget],
+  imports: [Section, LucidePlay],
   template: `
     <section
       appSection
       tone="paper"
       id="how-it-works"
-      class="relative scroll-mt-28 overflow-hidden"
+      class="scroll-mt-28 !bg-transparent !pt-8"
       aria-labelledby="how-heading"
     >
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -left-20 top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,#edf5e9,transparent_70%)]"
-      ></div>
+      <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <p class="type-kicker text-green-ink">See how it works</p>
+          <h2 id="how-heading" class="type-title mt-3 text-balance">
+            A short walkthrough, when you want it.
+          </h2>
+          <p class="mt-4 max-w-lg text-base leading-8 text-muted">
+            The film stays still until you press play. For now this is a placeholder for the
+            product walkthrough.
+          </p>
 
-      <div class="relative max-w-2xl">
-        <p class="type-kicker text-green-ink">How it works</p>
-        <h2 id="how-heading" class="type-title mt-4 text-balance">
-          From “where do I start?” to “ready to apply.”
-        </h2>
-      </div>
-
-      <ol class="relative mt-14 grid gap-8 md:grid-cols-3 md:gap-6">
-        @for (step of steps; track step.number) {
-          <li class="group relative">
-            <div
-              class="relative overflow-hidden rounded-[1.5rem] bg-surface px-5 pb-6 pt-5 transition-transform duration-500 group-hover:-translate-y-1"
-            >
-              <div class="flex items-center justify-between">
-                <span
-                  class="flex size-11 items-center justify-center rounded-full bg-green-soft text-green-ink"
+          <div class="relative mt-6 overflow-hidden rounded-[1.5rem] bg-navy-deep text-paper">
+            <div aria-hidden="true" class="surface-grid absolute inset-0 opacity-[0.12]"></div>
+            <div class="relative flex min-h-64 flex-col items-center justify-center px-6 py-12 text-center">
+              @if (!started()) {
+                <button
+                  type="button"
+                  class="inline-flex size-16 items-center justify-center rounded-full bg-green text-white transition-colors hover:bg-green-dark"
+                  (click)="started.set(true)"
                 >
-                  @switch (step.icon) {
-                    @case ('file') {
-                      <svg lucideFileText aria-hidden="true" [size]="20"></svg>
-                    }
-                    @case ('edit') {
-                      <svg lucidePencilLine aria-hidden="true" [size]="20"></svg>
-                    }
-                    @case ('target') {
-                      <svg lucideTarget aria-hidden="true" [size]="20"></svg>
-                    }
-                  }
-                </span>
-                <span class="font-display text-3xl text-green/80">{{ step.number }}</span>
-              </div>
-
-              <div
-                class="relative mt-6 h-28 overflow-hidden rounded-panel bg-paper"
-                aria-hidden="true"
-              >
-                <div class="absolute inset-0 surface-grid opacity-40"></div>
-                @switch (step.visual) {
-                  @case ('profile') {
-                    <div class="relative flex h-full items-end gap-2 p-4">
-                      <div class="h-16 w-12 rounded-md bg-green-mist"></div>
-                      <div class="mb-1 flex-1 space-y-2">
-                        <div class="h-2 w-[75%] rounded-full bg-navy/80"></div>
-                        <div class="h-1.5 w-1/2 rounded-full bg-line"></div>
-                        <div class="h-1.5 w-full rounded-full bg-surface"></div>
-                        <div class="h-1.5 w-[85%] rounded-full bg-surface"></div>
-                      </div>
-                    </div>
-                  }
-                  @case ('edit') {
-                    <div class="relative flex h-full items-center justify-center gap-3 p-4">
-                      <div class="h-20 w-14 -rotate-6 rounded-md border border-line bg-surface"></div>
-                      <div class="h-20 w-14 rotate-3 rounded-md bg-navy p-2">
-                        <div class="h-1.5 w-8 rounded-full bg-green"></div>
-                        <div class="mt-2 space-y-1.5">
-                          <div class="h-1 w-full rounded-full bg-white/30"></div>
-                          <div class="h-1 w-[80%] rounded-full bg-white/30"></div>
-                        </div>
-                      </div>
-                    </div>
-                  }
-                  @case ('tailor') {
-                    <div class="relative flex h-full items-center justify-center p-4">
-                      <svg viewBox="0 0 160 80" class="h-full w-full">
-                        <path
-                          class="auth-path"
-                          d="M10 55 C 40 20, 70 70, 100 30 S 140 20, 150 45"
-                          fill="none"
-                          stroke="#1d9e50"
-                          stroke-width="2"
-                        />
-                        <circle cx="100" cy="30" r="4" fill="#1d9e50" />
-                        <rect x="118" y="18" width="28" height="36" rx="4" fill="#0b1738" />
-                      </svg>
-                    </div>
-                  }
-                }
-              </div>
-
-              <h3 class="mt-5 text-xl font-semibold tracking-tight">{{ step.title }}</h3>
-              <p class="mt-2 text-sm leading-7 text-muted">{{ step.text }}</p>
+                  <svg lucidePlay aria-hidden="true" [size]="26"></svg>
+                  <span class="sr-only">Play walkthrough</span>
+                </button>
+                <p class="mt-5 max-w-sm text-sm leading-6 text-[#c8d4c4]">
+                  Nothing plays on its own. Press play when you want the walkthrough.
+                </p>
+              } @else {
+                <p class="font-display text-3xl tracking-tight">Walkthrough coming soon.</p>
+                <p class="mt-3 max-w-sm text-sm leading-6 text-[#c8d4c4]">
+                  This player opened because you pressed play. There is no video to start yet.
+                </p>
+                <button
+                  type="button"
+                  class="mt-6 text-sm font-semibold text-green-bright"
+                  (click)="started.set(false)"
+                >
+                  Close preview
+                </button>
+              }
             </div>
-          </li>
-        }
-      </ol>
+          </div>
+        </div>
+
+        <ol class="space-y-6">
+          @for (step of steps; track step.number) {
+            <li class="flex gap-4">
+              <span class="font-display text-2xl text-green">{{ step.number }}</span>
+              <div>
+                <h3 class="text-lg font-semibold tracking-tight">{{ step.title }}</h3>
+                <p class="mt-1 text-sm leading-7 text-muted">{{ step.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
     </section>
   `,
 })
 export class HowItWorks {
+  protected readonly started = signal(false);
   protected readonly steps: readonly Step[] = [
     {
       number: '01',
-      icon: 'file',
-      visual: 'profile',
-      title: 'Bring your story together',
-      text: 'Add education, projects, and experience you already have. Nothing invented.',
+      title: 'Bring what you have',
+      text: 'Education, projects, or roles. Nothing is invented for you.',
     },
     {
       number: '02',
-      icon: 'edit',
-      visual: 'edit',
-      title: 'Give it the right shape',
-      text: 'Pick a clean template and edit the wording while you watch a live preview.',
+      title: 'Shape the page',
+      text: 'Pick a layout and edit the wording while you can still read every line.',
     },
     {
       number: '03',
-      icon: 'target',
-      visual: 'tailor',
-      title: 'Make it relevant',
-      text: 'Create a separate draft for a vacancy without overwriting your master CV.',
+      title: 'Keep a version',
+      text: 'A later editor will tailor a copy for one vacancy without overwriting the master.',
     },
   ];
 }

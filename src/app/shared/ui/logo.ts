@@ -1,25 +1,26 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideLayers } from '@lucide/angular';
 
 @Component({
   selector: 'app-logo',
-  imports: [RouterLink, LucideLayers],
+  imports: [RouterLink],
   template: `
     <a
       routerLink="/"
-      class="inline-flex min-h-11 items-center gap-2.5 text-[1.35rem] font-bold tracking-[-0.04em] no-underline"
+      class="inline-flex min-h-11 items-center gap-2 pr-1 no-underline"
       [class]="tone() === 'light' ? 'text-paper' : 'text-navy'"
       [attr.aria-label]="label()"
     >
-      <span
-        class="flex size-9 items-center justify-center rounded-control bg-green text-white"
-        aria-hidden="true"
-      >
-        <svg lucideLayers [size]="22"></svg>
+      <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#1d9e50" />
+        <path
+          d="M9 8.5h4.2l2.8 9.2 2.8-9.2H23L17.2 23h-2.4L9 8.5Z"
+          fill="#ffffff"
+        />
+      </svg>
+      <span class="font-display text-[1.45rem] leading-none font-medium tracking-[-0.03em]">
+        Vita
       </span>
-      <span>cv<span class="font-medium">studio</span></span>
-      <span class="mb-3 size-1.5 rounded-full bg-green-bright" aria-hidden="true"></span>
     </a>
   `,
 })

@@ -46,9 +46,24 @@ export const routes: Routes = [
     title: 'Vita — Make your story count',
   },
   {
+    path: 'templates',
+    loadComponent: () => import('./pages/templates/templates').then((module) => module.TemplatesPage),
+    title: 'CV templates · Vita',
+  },
+  {
+    path: 'about',
+    loadComponent: () => import('./pages/home/about').then((module) => module.About),
+    title: 'About us · Vita',
+  },
+  {
+    path: 'pricing',
+    loadComponent: () => import('./pages/home/pricing').then((module) => module.Pricing),
+    title: 'Pricing · Vita',
+  },
+  {
     path: 'start',
     loadComponent: () => import('./pages/start/start').then((module) => module.Start),
-    title: 'Build my CV · Vita',
+    title: 'Build your profile · Vita',
   },
   {
     path: 'privacy',

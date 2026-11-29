@@ -33,10 +33,10 @@ interface Plan {
 
       <div class="relative mx-auto max-w-2xl text-center">
         <p class="type-kicker text-green-ink">A next step that makes sense</p>
-        <h2 id="pricing-heading" class="type-title mt-4 text-balance">
+        <h1 id="pricing-heading" class="type-title mt-4 text-balance">
           Invest in your future.<br class="hidden sm:block" />
           Not hidden fees.
-        </h2>
+        </h1>
         <p class="mx-auto mt-5 max-w-lg text-base leading-8 text-muted">
           Start free. Explore proposed paid options when you need more. Nothing here takes payment
           yet.
