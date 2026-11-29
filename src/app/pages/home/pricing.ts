@@ -32,14 +32,13 @@ interface Plan {
       ></div>
 
       <div class="relative mx-auto max-w-2xl text-center">
-        <p class="type-kicker text-green-ink">A next step that makes sense</p>
+        <p class="type-kicker text-green-ink">Pricing preview</p>
         <h1 id="pricing-heading" class="type-title mt-4 text-balance">
-          Invest in your future.<br class="hidden sm:block" />
-          Not hidden fees.
+          Clear prices, when you are ready to pay.
         </h1>
         <p class="mx-auto mt-5 max-w-lg text-base leading-8 text-muted">
-          Start free. Explore proposed paid options when you need more. Nothing here takes payment
-          yet.
+          Looking at layouts and starting a CV are free. The paid options are ideas for later.
+          There is no checkout, and Vita will not charge you.
         </p>
       </div>
 
@@ -59,7 +58,7 @@ interface Plan {
                 class="auth-glow pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,#36c66b44,transparent_70%)]"
               ></div>
               <div aria-hidden="true" class="surface-grid absolute inset-0 opacity-[0.08]"></div>
-              <p class="relative type-kicker text-green-bright">Most useful next</p>
+              <p class="relative type-kicker text-green-bright">One payment, later</p>
             } @else {
               <p class="type-kicker text-green-ink">{{ plan.name }}</p>
             }
@@ -116,8 +115,8 @@ interface Plan {
       </div>
 
       <p class="relative mx-auto mt-10 max-w-xl text-center text-sm leading-7 text-muted">
-        Design preview only. Paid plans, AI, and checkout are not connected. No payment will be
-        taken. Prices are hypotheses for validation — not commitments.
+        Preview only. These amounts are ideas, not a bill. Paid features are not for sale, and no
+        card will be charged.
       </p>
     </section>
   `,
@@ -127,46 +126,46 @@ export class Pricing {
     {
       name: 'Free',
       price: '$0',
-      cadence: 'to get started',
-      blurb: 'Enough to shape a truthful first draft and see the workflow.',
-      cta: 'Start for free',
+      cadence: 'No payment',
+      blurb: 'Look through the layouts and start a draft in this browser. No account needed.',
+      cta: 'Build my CV',
       href: '/start',
       featured: false,
       features: [
-        'One career profile',
-        'Basic CV templates',
-        'Live editing & preview',
-        'Browser PDF printing',
+        'Browse every CV layout',
+        'Start a draft without signing in',
+        'Say what your CV should lead with',
+        'Details stay on this device for the visit',
       ],
     },
     {
-      name: 'Application bundle',
+      name: 'One application',
       price: '$2',
-      cadence: 'proposed · one-off',
-      blurb: 'When one vacancy needs a focused CV, letter, and email together.',
-      cta: 'Preview the workspace',
+      cadence: 'Proposed one-time payment',
+      blurb: 'A suggested price for preparing one job application. This is not for sale yet.',
+      cta: 'Build my CV',
       href: '/start',
       featured: true,
       features: [
-        'Job-tailored CV',
-        'Matching cover letter',
-        'Application email',
-        'No recurring commitment',
+        'A CV adjusted for one job',
+        'A cover letter for that application',
+        'A short email to send with it',
+        'Pay once, not every month',
       ],
     },
     {
       name: 'Plus',
       price: '$5',
-      cadence: 'proposed · month',
-      blurb: 'For people applying often who want room to iterate.',
-      cta: 'Explore Plus preview',
+      cadence: 'Proposed monthly payment',
+      blurb: 'A suggested monthly price if you apply often. Billing is not turned on.',
+      cta: 'Create a free account',
       href: '/sign-up',
       featured: false,
       features: [
-        'More monthly generations',
-        'All standard templates',
-        'Multiple saved versions',
-        'PDF & DOCX planned',
+        'More saved CV versions, once saving exists',
+        'All standard layouts',
+        'Room to revise between applications',
+        'PDF and Word downloads, planned',
       ],
     },
   ];

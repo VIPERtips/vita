@@ -18,8 +18,8 @@ import { Button } from '../../shared/ui/button';
         <p class="type-kicker text-green-ink">Signed in</p>
         <h1 id="account-heading" class="type-title mt-4 text-balance">Your account</h1>
         <p class="mt-4 max-w-xl text-base leading-8 text-muted">
-          Manage your signed-in profile here. Career documents and the full editor come in later
-          phases.
+          Update how you sign in. This page does not store your CV yet. When you start a draft,
+          those answers stay in this browser for the visit.
         </p>
 
         <div
@@ -36,10 +36,10 @@ import { Button } from '../../shared/ui/button';
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a appButton routerLink="/start">
-            Continue a CV draft
+            Build my CV
             <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
           </a>
-          <a appButton variant="secondary" routerLink="/">Back to homepage</a>
+          <a appButton variant="secondary" routerLink="/">Back to home</a>
         </div>
       </div>
     </div>

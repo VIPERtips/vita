@@ -38,7 +38,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
           [style.height.px]="stageHeight()"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Sample CV templates"
+          aria-label="Sample CV layouts"
         >
           @for (template of templates; track template.id; let i = $index) {
             <button
@@ -52,7 +52,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
               [attr.aria-current]="pose(i).active ? 'true' : null"
               [attr.aria-label]="
                 pose(i).active
-                  ? template.name + ', showing. Activate to see the next design'
+                  ? template.name + ' is showing. See the next layout'
                   : 'Show ' + template.name
               "
               (mouseenter)="hover.set(i)"
@@ -74,13 +74,13 @@ type FrameTier = 'sm' | 'md' | 'lg';
         </div>
 
         <div class="relative z-10 mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:py-6">
-          <p class="type-kicker text-green-ink">Same profile, different page</p>
+          <p class="type-kicker text-green-ink">Which page fits?</p>
           <h2 id="layouts-heading" class="type-title mt-3 text-balance">
-            Look through the layouts.
+            A layout for the job you want.
           </h2>
           <p class="mt-4 text-base leading-7 text-muted">
-            Five ways to present one career story. Hover a sheet, or use the controls. The front
-            page is a sample — you replace it with your own facts.
+            Move through five designs. One suits a first job or attachment. Others suit experience,
+            technical roles, or a short one-page CV. The words on the pages are samples.
           </p>
 
           <p class="mt-6" aria-live="polite">
@@ -92,7 +92,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
             <button
               type="button"
               class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-navy transition-colors hover:border-green hover:text-green-ink"
-              aria-label="Previous template"
+              aria-label="Previous layout"
               (click)="step(-1)"
             >
               <svg lucideChevronLeft aria-hidden="true" [size]="18"></svg>
@@ -100,7 +100,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
             <button
               type="button"
               class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-navy transition-colors hover:border-green hover:text-green-ink"
-              aria-label="Next template"
+              aria-label="Next layout"
               (click)="step(1)"
             >
               <svg lucideChevronRight aria-hidden="true" [size]="18"></svg>
@@ -110,7 +110,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
                 type="button"
                 class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-navy transition-colors hover:border-green hover:text-green-ink"
                 [attr.aria-pressed]="stopped()"
-                [attr.aria-label]="stopped() ? 'Resume automatic rotation' : 'Pause automatic rotation'"
+                [attr.aria-label]="stopped() ? 'Play the slideshow' : 'Pause the slideshow'"
                 (click)="stopped.update((value) => !value)"
               >
                 @if (stopped()) {
@@ -124,10 +124,10 @@ type FrameTier = 'sm' | 'md' | 'lg';
 
           <div class="mt-7 flex flex-wrap gap-3">
             <a appButton routerLink="/templates">
-              Explore templates
+              Browse templates
               <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
             </a>
-            <a appButton variant="secondary" routerLink="/start">Build your profile</a>
+            <a appButton variant="secondary" routerLink="/start">Build my CV</a>
           </div>
         </div>
       </div>

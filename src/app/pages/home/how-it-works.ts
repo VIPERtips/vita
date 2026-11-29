@@ -21,13 +21,13 @@ interface Step {
     >
       <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <p class="type-kicker text-green-ink">See how it works</p>
+          <p class="type-kicker text-green-ink">How it works</p>
           <h2 id="how-heading" class="type-title mt-3 text-balance">
-            A short walkthrough, when you want it.
+            From your details to a CV.
           </h2>
           <p class="mt-4 max-w-lg text-base leading-8 text-muted">
-            The film stays still until you press play. For now this is a placeholder for the
-            product walkthrough.
+            Three steps, and you can follow them today. A video will show the same path later.
+            Nothing plays until you press the button.
           </p>
 
           <div class="relative mt-6 overflow-hidden rounded-[1.5rem] bg-navy-deep text-paper">
@@ -40,22 +40,22 @@ interface Step {
                   (click)="started.set(true)"
                 >
                   <svg lucidePlay aria-hidden="true" [size]="26"></svg>
-                  <span class="sr-only">Play walkthrough</span>
+                  <span class="sr-only">Play the walkthrough</span>
                 </button>
                 <p class="mt-5 max-w-sm text-sm leading-6 text-[#c8d4c4]">
-                  Nothing plays on its own. Press play when you want the walkthrough.
+                  Press play if you want to check for the video. The three steps on this page are the guide for now.
                 </p>
               } @else {
-                <p class="font-display text-3xl tracking-tight">Walkthrough coming soon.</p>
+                <p class="font-display text-3xl tracking-tight">The video is not ready yet.</p>
                 <p class="mt-3 max-w-sm text-sm leading-6 text-[#c8d4c4]">
-                  This player opened because you pressed play. There is no video to start yet.
+                  You pressed play. There is nothing to watch yet. Follow the three steps on this page.
                 </p>
                 <button
                   type="button"
                   class="mt-6 text-sm font-semibold text-green-bright"
                   (click)="started.set(false)"
                 >
-                  Close preview
+                  Close
                 </button>
               }
             </div>
@@ -82,18 +82,18 @@ export class HowItWorks {
   protected readonly steps: readonly Step[] = [
     {
       number: '01',
-      title: 'Bring what you have',
-      text: 'Education, projects, or roles. Nothing is invented for you.',
+      title: 'Write your details once',
+      text: 'Add study, projects, jobs, or volunteering. Only include what you could explain in an interview.',
     },
     {
       number: '02',
-      title: 'Shape the page',
-      text: 'Pick a layout and edit the wording while you can still read every line.',
+      title: 'Choose a layout',
+      text: 'Pick a page for a first job, a technical role, or a shorter application.',
     },
     {
       number: '03',
-      title: 'Keep a version',
-      text: 'A later editor will tailor a copy for one vacancy without overwriting the master.',
+      title: 'Reuse it next time',
+      text: 'The next role should start from these details, not a blank page. Saving that profile to an account comes later.',
     },
   ];
 }

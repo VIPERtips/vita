@@ -12,23 +12,23 @@ interface HeroSheet {
   imports: [CvPaper],
   template: `
     <div
-      class="mx-auto w-full max-w-xl"
+      class="mx-auto w-full max-w-3xl"
       role="region"
       aria-roledescription="carousel"
       aria-label="Sample CV layouts"
       (pointerenter)="held.set(true)"
       (pointerleave)="held.set(false)"
     >
-    <div class="relative h-[360px] sm:h-[420px]">
+    <div class="relative h-[380px] sm:h-[460px]">
       @for (sheet of sheets; track sheet.name; let i = $index) {
         <button
           type="button"
-          class="absolute top-6 left-1/2 h-[300px] w-[190px] origin-center overflow-hidden rounded-[1.15rem] border border-white bg-white shadow-[0_24px_50px_-28px_rgba(11,23,56,0.55)] transition-transform duration-700 ease-out sm:h-[360px] sm:w-[230px]"
+          class="absolute top-4 left-1/2 h-[340px] w-[220px] origin-center overflow-hidden rounded-[1.15rem] border border-white bg-white shadow-[0_24px_50px_-28px_rgba(11,23,56,0.55)] transition-transform duration-700 ease-out sm:top-2 sm:h-[432px] sm:w-[300px]"
           [style.transform]="pose(i)"
           [style.z-index]="layer(i)"
           [attr.aria-current]="isFront(i) ? 'true' : null"
           [attr.aria-label]="
-            isFront(i) ? sheet.name + ', in front. Activate to show the next layout' : 'Bring ' + sheet.name + ' forward'
+            isFront(i) ? sheet.name + ' is in front. Show the next layout' : 'Bring ' + sheet.name + ' to the front'
           "
           (mouseenter)="hover.set(i)"
           (mouseleave)="hover.set(-1)"
@@ -36,7 +36,7 @@ interface HeroSheet {
           (blur)="hover.set(-1)"
           (click)="choose(i)"
         >
-          <span class="block h-[720px] w-[500px] origin-top-left scale-[0.38] sm:scale-[0.46]">
+          <span class="block h-[720px] w-[500px] origin-top-left scale-[0.44] sm:scale-[0.6]">
             <app-cv-paper [variant]="sheet.variant" />
           </span>
         </button>
@@ -71,17 +71,25 @@ export class HeroSheets {
   protected readonly active = signal(0);
   protected readonly hover = signal(-1);
   protected readonly held = signal(false);
-  private readonly wide = signal(true);
+  private readonly spread = signal(172);
 
   constructor() {
     if (!this.isBrowser) {
       return;
     }
 
-    const wideQuery = window.matchMedia('(min-width: 640px)');
-    const syncWide = () => this.wide.set(wideQuery.matches);
-    syncWide();
-    wideQuery.addEventListener('change', syncWide);
+    const tabletQuery = window.matchMedia('(min-width: 640px)');
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const syncSpread = () => {
+      if (desktopQuery.matches) {
+        this.spread.set(172);
+        return;
+      }
+      this.spread.set(tabletQuery.matches ? 118 : 78);
+    };
+    syncSpread();
+    tabletQuery.addEventListener('change', syncSpread);
+    desktopQuery.addEventListener('change', syncSpread);
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = reduce
@@ -93,7 +101,8 @@ export class HeroSheets {
         }, 4200);
 
     this.destroyRef.onDestroy(() => {
-      wideQuery.removeEventListener('change', syncWide);
+      tabletQuery.removeEventListener('change', syncSpread);
+      desktopQuery.removeEventListener('change', syncSpread);
       if (timer) {
         window.clearInterval(timer);
       }
@@ -121,8 +130,7 @@ export class HeroSheets {
 
   protected pose(index: number): string {
     const delta = this.delta(index);
-    const spread = this.wide() ? 150 : 86;
-    const x = delta * spread;
+    const x = delta * this.spread();
     const y = Math.abs(delta) * 18;
     const tilt = delta * 7 + (this.hover() === index ? 5 : 0);
     const scale = delta === 0 ? 1 : 0.92;

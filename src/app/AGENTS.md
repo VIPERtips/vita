@@ -6,7 +6,7 @@ Applies when working under `src/app`. Coding standards stay in the root `AGENTS.
 
 Phase 1 landing plus Clerk auth shell, plus an approved pricing preview page.
 
-The homepage is a short hero, a large swipeable CV layout section, then How Vita works. Templates, About us, and Pricing are their own routes. FAQ sits in the footer. Primary create CTA is “Build your profile” and goes to `/start`.
+The homepage opens with a full-screen hero that ends on the scroll cue, then a large swipeable CV layout section, then How Vita works. Templates, About us, and Pricing are their own routes. FAQ sits in the footer. Primary create CTA is “Build my CV” and goes to `/start`.
 
 Do not add checkout, billing, full CV editor, backend profile storage, or admin unless asked.
 
@@ -25,6 +25,7 @@ Do not add checkout, billing, full CV editor, backend profile storage, or admin 
 - Do not invent employers, metrics, company logos, or final legal text. Privacy/Terms are drafts.
 - Sample CV preview names are placeholders, not real people.
 - No emoji in the interface. Use a Lucide icon only when it adds meaning.
+- Never use an em dash in interface copy. Use a comma, full stop, colon, or parentheses.
 
 ## Visual system
 

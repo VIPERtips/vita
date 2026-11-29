@@ -11,15 +11,15 @@ import { CvPaper } from '../../shared/ui/cv-paper';
   template: `
     <section class="px-5 py-12 sm:px-10 sm:py-16" aria-labelledby="templates-heading">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="type-kicker text-green-ink">CV designs</p>
-        <h1 id="templates-heading" class="type-title mt-4 text-balance">Explore CV templates</h1>
+        <p class="type-kicker text-green-ink">CV layouts</p>
+        <h1 id="templates-heading" class="type-title mt-4 text-balance">Choose a CV layout</h1>
         <p class="mx-auto mt-4 max-w-xl text-base leading-8 text-muted">
-          Five layouts for different stages of a career. Sample content only — choose a look, then
-          start a draft with your own facts.
+          Each layout suits a different application: a first job, a technical role, or a short
+          one-page CV. The words on the samples are examples. Your CV uses your own details.
         </p>
       </div>
 
-      <div class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2" role="group" aria-label="Filter templates">
+      <div class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2" role="group" aria-label="Filter layouts">
         @for (filter of filters; track filter) {
           <button
             type="button"
@@ -48,7 +48,7 @@ import { CvPaper } from '../../shared/ui/cv-paper';
               <span class="absolute top-6 left-1/2 block h-[720px] w-[500px] origin-top -translate-x-1/2 scale-[0.46]">
                 <app-cv-paper [variant]="template.variant" />
               </span>
-              <span class="sr-only">Preview {{ template.name }}</span>
+              <span class="sr-only">Look closer at {{ template.name }}</span>
             </button>
             <div class="flex flex-1 flex-col px-5 pt-4 pb-5">
               <p class="text-xs font-semibold tracking-[0.14em] text-green-ink uppercase">
@@ -58,10 +58,10 @@ import { CvPaper } from '../../shared/ui/cv-paper';
               <p class="mt-2 flex-1 text-sm leading-7 text-muted">{{ template.summary }}</p>
               <div class="mt-5 flex flex-wrap gap-2">
                 <button appButton variant="secondary" type="button" (click)="preview.set(template)">
-                  Preview
+                  Look closer
                 </button>
                 <a appButton [routerLink]="['/start']" [queryParams]="{ template: template.id }">
-                  Use template
+                  Use this layout
                 </a>
               </div>
             </div>
@@ -92,7 +92,7 @@ import { CvPaper } from '../../shared/ui/cv-paper';
               (click)="preview.set(null)"
             >
               <svg lucideX aria-hidden="true" [size]="18"></svg>
-              <span class="sr-only">Close preview</span>
+              <span class="sr-only">Close</span>
             </button>
           </div>
           <div class="overflow-y-auto bg-surface p-6">
@@ -100,13 +100,13 @@ import { CvPaper } from '../../shared/ui/cv-paper';
               <app-cv-paper [variant]="template.variant" />
             </div>
             <p class="mx-auto mt-4 max-w-md text-center text-xs leading-6 text-muted">
-              Sample content. Using this template opens a draft. The editor that applies the layout
-              comes later.
+              Sample wording only. Using this layout starts your draft and remembers the choice.
+              You cannot edit the full page yet.
             </p>
           </div>
           <div class="flex justify-end gap-3 border-t border-line px-5 py-4">
             <a appButton [routerLink]="['/start']" [queryParams]="{ template: template.id }" (click)="preview.set(null)">
-              Use template
+              Use this layout
             </a>
           </div>
         </div>
@@ -115,12 +115,12 @@ import { CvPaper } from '../../shared/ui/cv-paper';
   `,
 })
 export class TemplatesPage {
-  protected readonly filters = ['All designs', ...new Set(cvTemplates.map((item) => item.category))];
-  protected readonly activeFilter = signal('All designs');
+  protected readonly filters = ['All layouts', ...new Set(cvTemplates.map((item) => item.category))];
+  protected readonly activeFilter = signal('All layouts');
   protected readonly preview = signal<CvTemplate | null>(null);
   protected readonly visible = computed(() => {
     const filter = this.activeFilter();
-    if (filter === 'All designs') {
+    if (filter === 'All layouts') {
       return cvTemplates;
     }
     return cvTemplates.filter((item) => item.category === filter);

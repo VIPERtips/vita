@@ -15,9 +15,9 @@ import { TextLink } from '../../shared/ui/text-link';
     <div class="grid min-h-dvh lg:grid-cols-2">
       <aside class="relative hidden overflow-hidden lg:block">
         <app-auth-visual
-          eyebrow="A small step. A new beginning."
-          headline="Build once. Bring your best to every opportunity."
-          support="Create an account to keep your career profile ready for what’s next."
+          eyebrow="Create an account"
+          headline="Come back to your details later."
+          support="An account is how you sign in. You can start a CV today without one."
         />
       </aside>
 
@@ -26,7 +26,7 @@ import { TextLink } from '../../shared/ui/text-link';
         aria-labelledby="sign-up-heading"
       >
         <div class="flex items-center justify-between">
-          <a appTextLink routerLink="/">← Back to home</a>
+          <a appTextLink routerLink="/">Back to home</a>
           <a
             appButton
             variant="secondary"
@@ -34,17 +34,18 @@ import { TextLink } from '../../shared/ui/text-link';
             routerLink="/start"
             class="!rounded-full"
           >
-            Explore first
+            Try without an account
           </a>
         </div>
 
         <div class="animate-rise mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
-          <p class="type-kicker text-green-ink">Start keeping your story</p>
+          <p class="type-kicker text-green-ink">Get started</p>
           <h1 id="sign-up-heading" class="type-title mt-4 text-balance">
-            Your next chapter awaits.
+            Create your free account.
           </h1>
           <p class="mt-4 text-base leading-8 text-muted">
-            Use email, Google, or LinkedIn. You can still start a draft without an account.
+            Use email, Google, or LinkedIn. Creating an account does not start a payment. You can
+            also build a CV without signing up.
           </p>
 
           @if (configured) {
@@ -63,14 +64,11 @@ import { TextLink } from '../../shared/ui/text-link';
           } @else {
             <div class="mt-8 space-y-4 rounded-[1.25rem] border border-line bg-paper p-6">
               <p class="text-sm leading-7 text-muted">
-                Add
-                <code class="font-semibold text-navy">NG_APP_CLERK_PUBLISHABLE_KEY</code>
-                to
-                <code class="font-semibold text-navy">.env</code>
-                and restart the server.
+                Sign-up is not available until a Clerk publishable key is added to the environment
+                file. Restart the app after you add it. You can still build a CV without an account.
               </p>
               <a appButton class="w-full" routerLink="/start">
-                Build as a guest
+                Build my CV
                 <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
               </a>
             </div>

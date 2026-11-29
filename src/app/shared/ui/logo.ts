@@ -25,6 +25,6 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class Logo {
-  readonly label = input('Vita home');
+  readonly label = input('Vita, home');
   readonly tone = input<'default' | 'light'>('default');
 }

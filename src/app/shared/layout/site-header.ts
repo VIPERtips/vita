@@ -102,7 +102,7 @@ interface NavItem {
             routerLink="/sign-in"
             (click)="close()"
           >
-            Log in
+            Sign in
           </a>
           <a
             appButton
@@ -140,7 +140,7 @@ interface NavItem {
           routerLink="/sign-in"
           (click)="close()"
         >
-          Log in
+          Sign in
         </a>
         <a
           appButton

@@ -65,13 +65,12 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
                   </div>
 
                   <span class="whitespace-nowrap text-[0.37rem] text-[#7c8798]">
-                    2024 — Present
+                    2024 to present
                   </span>
                 </div>
 
                 <p class="mt-1.5 text-[0.43rem] leading-[1.6] text-[#667085]">
-                  Develop business applications, APIs and digital platforms.
-                  Collaborate on requirements, implementation and deployment.
+                  Build web applications and APIs, and turn a team's needs into working software.
                 </p>
 
                 <div class="mt-1.5 flex flex-wrap gap-1">
@@ -95,13 +94,12 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
                   </div>
 
                   <span class="whitespace-nowrap text-[0.37rem] text-[#7c8798]">
-                    2023 — 2024
+                    2023 to 2024
                   </span>
                 </div>
 
                 <p class="mt-1.5 text-[0.43rem] leading-[1.6] text-[#667085]">
-                  Supported payment system development, integration and
-                  application maintenance.
+                  Helped improve payment features, connect systems, and fix issues in the product.
                 </p>
               </div>
             </div>
@@ -122,14 +120,14 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
               </p>
 
               <p class="mt-1 text-[0.38rem] text-[#7c8798]">
-                2023 — 2027
+                2023 to 2027
               </p>
             </div>
           </section>
 
           <section class="mt-[7%]">
             <h3 class="text-[0.48rem] font-bold tracking-[0.16em] text-[#087b50] uppercase sm:text-[0.53rem]">
-              Core competencies
+              Skills
             </h3>
 
             <div class="mt-2 flex flex-wrap gap-x-2 gap-y-1.5">
@@ -212,7 +210,7 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
               </p>
 
               <p class="mt-1 text-[0.37rem] text-[#92a8b6]">
-                2023 — 2027
+                2023 to 2027
               </p>
             </div>
           </section>
@@ -343,12 +341,11 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
               </p>
 
               <p class="mt-1 text-[0.39rem] text-[#8490a0]">
-                2023 — 2027
+                2023 to 2027
               </p>
 
               <p class="mt-1.5 text-[0.42rem] leading-relaxed text-[#657184]">
-                Relevant focus: Business systems, software development,
-                databases and process design.
+                Coursework included business systems, software, databases, and how work gets done.
               </p>
             </div>
           </section>
@@ -384,12 +381,11 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
               </h4>
 
               <p class="mt-1 text-[0.43rem] text-[#526176]">
-                ClicknPay · 2023 — 2024
+                ClicknPay · 2023 to 2024
               </p>
 
               <p class="mt-1.5 text-[0.42rem] leading-[1.65] text-[#667085] sm:text-[0.46rem]">
-                Contributed to application development, troubleshooting,
-                system integrations and technical support.
+                Helped build features, fix problems, and support the payment product.
               </p>
             </div>
           </section>
@@ -454,7 +450,7 @@ export type CvPaperVariant = 0 | 1 | 2 | 3 | 4;
               Education
             </h3>
             <p class="mt-2 text-[0.46rem] font-semibold">BSc Business Management Systems</p>
-            <p class="text-[0.4rem] text-[#667085]">University of Zimbabwe · 2023 — 2027</p>
+            <p class="text-[0.4rem] text-[#667085]">University of Zimbabwe · 2023 to 2027</p>
           </div>
         </div>
       </article>
@@ -512,10 +508,10 @@ export class CvPaper {
   );
 
   protected readonly profile =
-    'Software developer passionate about building useful digital products. Experienced in developing applications, integrating APIs and solving business problems through technology.';
+    'Software developer who builds practical web applications. I work on features, APIs, and the problems a team needs solved.';
 
   protected readonly graduateProfile =
-    'Motivated graduate with a foundation in business systems, software development and analytical problem-solving. Interested in applying technology to improve business operations and deliver practical solutions.';
+    'Recent graduate with a foundation in business systems and software. I want to use what I studied to help a team ship useful work.';
 
   protected readonly skills = [
     'Java',
@@ -540,16 +536,16 @@ export class CvPaper {
     {
       title: 'Software Developer',
       company: 'Blexta Technologies',
-      period: '2024 — Present',
+      period: '2024 to present',
       description:
-        'Building web applications, developing APIs and transforming business requirements into software solutions.',
+        'Build web applications and APIs, and turn a team\'s needs into working software.',
     },
     {
       title: 'Junior Developer',
       company: 'ClicknPay',
-      period: '2023 — 2024',
+      period: '2023 to 2024',
       description:
-        'Worked on digital payment solutions, system integrations, troubleshooting and application improvements.',
+        'Helped improve payment features, connect systems, and fix issues in the product.',
     },
   ];
 
@@ -557,12 +553,12 @@ export class CvPaper {
     {
       name: 'FinPulse',
       description:
-        'A financial dashboard for tracking transactions, analysing financial data and presenting insights.',
+        'A dashboard for tracking transactions and showing the numbers clearly.',
     },
     {
       name: 'Business Management System',
       description:
-        'A web-based platform designed to streamline records, workflows and operational processes.',
+        'A web app for keeping records and day-to-day operations in one place.',
     },
   ];
 }

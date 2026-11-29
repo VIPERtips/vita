@@ -18,7 +18,7 @@ interface FaqItem {
           <div>
             <app-logo tone="light" />
             <p class="mt-4 max-w-xs text-sm leading-7 text-[#c8d4c4]">
-              Career documents from experience you provide.
+              Save your career details once, then create a CV for the next role you want.
             </p>
             <nav aria-label="Footer" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               @for (link of links; track link.href) {
@@ -56,8 +56,8 @@ interface FaqItem {
         <div
           class="flex flex-wrap justify-between gap-3 border-t border-white/10 py-5 text-xs text-[#9aab98]"
         >
-          <span>© {{ year }} Vita. Your story belongs to you.</span>
-          <span>Privacy and Terms drafts await legal review.</span>
+          <span>© {{ year }} Vita</span>
+          <span>Privacy and Terms are drafts, not final legal text.</span>
         </div>
       </app-container>
     </footer>
@@ -76,24 +76,39 @@ export class SiteFooter {
 
   protected readonly faqs: readonly FaqItem[] = [
     {
-      question: 'Can I start without an account?',
+      question: 'How do I create a CV?',
       answer:
-        'Yes. Build my CV lets you choose a path and add basics without signing in. Create an account when you want to keep your work across devices.',
+        'Choose Build my CV, pick the situation that fits you, and add the name that should appear on the page. You can choose a layout first from Templates. The editor for the full document is not ready yet.',
     },
     {
-      question: 'What if I don’t have work experience?',
+      question: 'What if I have no work experience?',
       answer:
-        'Start with education, coursework, projects, volunteering, and skills you can support. You are never required to invent employment history.',
+        'Start as a student, attachment seeker, or recent graduate. Use your studies, projects, and volunteering. You do not need to invent a job.',
     },
     {
-      question: 'Will Vita invent information about me?',
+      question: 'Can I edit the CV?',
       answer:
-        'No. Your confirmed details should be the source of truth. Review every suggested line and only keep facts you can support.',
+        'Not in this preview. You can set your situation, name, target role, and layout. When the editor is ready, you will be able to change the wording yourself.',
     },
     {
       question: 'Is my information saved?',
       answer:
-        'Guest progress on the start flow stays in this browser session only. Signed-in accounts are handled by Clerk. Broader document storage comes in a later phase.',
+        'A guest draft stays in this browser until you refresh or close the tab. An account lets you sign in. Vita does not store your CV on a server yet.',
+    },
+    {
+      question: 'Who can see what I type?',
+      answer:
+        'Guest details stay on your device for that visit. Sign-in is handled by Clerk if you create an account. We do not sell your CV. The Privacy page explains this draft.',
+    },
+    {
+      question: 'Do I have to pay?',
+      answer:
+        'No. Browsing layouts and starting a draft are free. The prices you see are proposals for a later one-time pack and a monthly plan. Nothing is charged now.',
+    },
+    {
+      question: 'Can I tailor a CV for each job?',
+      answer:
+        'That is the aim: keep your details, then adjust a version for a specific role. Tailoring a copy for one vacancy is not available in this preview yet.',
     },
   ];
 }

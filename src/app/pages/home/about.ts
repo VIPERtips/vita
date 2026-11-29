@@ -26,13 +26,14 @@ interface Audience {
 
       <div class="relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div>
-          <p class="type-kicker text-green-ink">Built for real applications</p>
+          <p class="type-kicker text-green-ink">Who Vita is for</p>
           <h1 id="about-heading" class="type-title mt-4 text-balance">
-            Career documents that stay true to your experience.
+            A clearer CV, from experience you already have.
           </h1>
           <p class="mt-6 max-w-md text-base leading-8 text-muted">
-            Vita is for people applying to real opportunities in Zimbabwe and beyond. You bring
-            the facts. We help you shape them — never invent them.
+            Vita is for a first job, an attachment, a career change, or a better role. You organise
+            your real experience. We help you present it so an employer can read it quickly. We do
+            not invent jobs, dates, or qualifications.
           </p>
 
           <ul class="mt-8 space-y-3">
@@ -102,39 +103,39 @@ export class About {
   protected readonly active = signal(0);
 
   protected readonly points = [
-    'Reusable career profile, not a one-off throwaway CV',
-    'Editable output you review before anything is final',
-    'Application-specific versions that keep the master intact',
+    'Enter your details once, instead of rewriting them for every application',
+    'You check every line before a CV is treated as finished',
+    'A version for one job is meant to leave your main details intact',
   ] as const;
 
   protected readonly audiences: readonly (Audience & { detail: string })[] = [
     {
-      label: 'Students & attachment',
-      note: 'Start with learning',
+      label: 'Students and attachments',
+      note: 'No job required',
       icon: 'book',
       detail:
-        'No formal role yet? Lead with education, coursework, projects, volunteering, and what you are learning.',
+        'Lead with your course, projects, and what you are learning. An employer can see potential without a made-up work history.',
     },
     {
       label: 'Recent graduates',
-      note: 'Show your potential',
+      note: 'Your first full role',
       icon: 'grad',
       detail:
-        'Turn academic projects, internships, and transferable skills into a clear first introduction.',
+        'Put your qualification, and any real internship or project, where a recruiter will see it first.',
     },
     {
-      label: 'Working professionals',
-      note: 'Keep a master CV',
+      label: 'People in work',
+      note: 'A stronger next role',
       icon: 'work',
       detail:
-        'Bring experience together once, then create considered versions for each opportunity.',
+        'Keep the jobs you have done in one place, then shape a CV for the role you want next.',
     },
     {
-      label: 'Career changers',
-      note: 'Find the thread',
+      label: 'Changing careers',
+      note: 'A new direction',
       icon: 'change',
       detail:
-        'Highlight real, transferable experience between what you have done and where you want to go.',
+        'Show the skills that carry over. Be clear about the move, and do not invent experience in the new field.',
     },
   ];
 }

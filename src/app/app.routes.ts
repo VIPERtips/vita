@@ -43,12 +43,12 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((module) => module.Home),
-    title: 'Vita — Make your story count',
+    title: 'Vita: A professional CV from your real experience',
   },
   {
     path: 'templates',
     loadComponent: () => import('./pages/templates/templates').then((module) => module.TemplatesPage),
-    title: 'CV templates · Vita',
+    title: 'CV layouts · Vita',
   },
   {
     path: 'about',
@@ -63,7 +63,7 @@ export const routes: Routes = [
   {
     path: 'start',
     loadComponent: () => import('./pages/start/start').then((module) => module.Start),
-    title: 'Build your profile · Vita',
+    title: 'Build my CV · Vita',
   },
   {
     path: 'privacy',

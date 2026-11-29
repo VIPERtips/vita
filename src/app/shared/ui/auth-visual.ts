@@ -66,7 +66,7 @@ import { Logo } from './logo';
             <div class="h-1.5 w-[78%] rounded-full bg-surface"></div>
           </div>
           <p class="mt-6 text-[10px] font-semibold tracking-wide text-green-ink uppercase">
-            Ready to apply
+            Ready when you are
           </p>
         </div>
 
@@ -74,13 +74,13 @@ import { Logo } from './logo';
           class="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-green px-3.5 py-2 text-xs font-semibold text-white"
         >
           <svg lucideCheck aria-hidden="true" [size]="14"></svg>
-          Truthful. Thoughtful. Uniquely you.
+          Your own experience. Your own words.
         </div>
       </div>
 
       <p class="relative z-10 mt-10 inline-flex items-center gap-2 text-sm text-[#9aab98]">
         <svg lucideLock aria-hidden="true" [size]="14"></svg>
-        Your story belongs to you. Always.
+        You decide what goes on the page.
       </p>
     </div>
   `,
@@ -89,9 +89,9 @@ import { Logo } from './logo';
   },
 })
 export class AuthVisual {
-  readonly eyebrow = input('Your next chapter starts here');
-  readonly headline = input('A career worth putting on paper.');
+  readonly eyebrow = input('Welcome back');
+  readonly headline = input('Your account is here when you return.');
   readonly support = input(
-    'One profile. Every opportunity. Build documents that tell your story, with confidence.',
+    'Sign in with the details you used before. Your CV is not stored in the account yet.',
   );
 }
