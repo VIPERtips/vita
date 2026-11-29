@@ -4,7 +4,7 @@ const known: Record<string, string> = {
   form_identifier_not_found: 'No account uses that email. Create one, or check the spelling.',
   form_password_incorrect: 'That password is not right. Try again.',
   form_identifier_exists: 'An account already uses that email. Sign in instead.',
-  form_password_length_too_short: 'Use a password of at least 8 characters.',
+  form_password_length_too_short: 'Use a password of at least 6 characters.',
   form_password_pwned: 'That password is too easy to guess. Choose another.',
   form_password_not_strong_enough: 'Choose a stronger password. Mix letters and numbers.',
   form_param_format_invalid: 'Enter a valid email address.',

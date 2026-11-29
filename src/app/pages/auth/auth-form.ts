@@ -15,6 +15,8 @@ interface PasswordRule {
   met: boolean;
 }
 
+const minimumPasswordLength = 6;
+
 interface PasswordPolicy {
   min_length?: number;
   require_uppercase?: boolean;
@@ -263,7 +265,7 @@ export class AuthForm {
   protected readonly rules = computed<PasswordRule[]>(() => {
     const value = this.password();
     const settings = this.passwordSettings();
-    const min = settings?.min_length ?? 8;
+    const min = minimumPasswordLength;
     const upper = settings?.require_uppercase ?? false;
     const lower = settings?.require_lowercase ?? true;
     const number = settings?.require_numbers ?? true;
