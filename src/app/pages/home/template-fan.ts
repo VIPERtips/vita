@@ -23,7 +23,7 @@ type FrameTier = 'sm' | 'md' | 'lg';
   template: `
     <section
       id="layouts"
-      class="flex min-h-[85dvh] scroll-mt-28 items-center overflow-x-clip px-5 py-16 sm:px-8 lg:min-h-[100dvh]"
+      class="scroll-mt-28 overflow-x-clip px-5 py-8 sm:px-8 sm:py-12"
       aria-labelledby="layouts-heading"
     >
       <div

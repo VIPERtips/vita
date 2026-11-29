@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideArrowRight } from '@lucide/angular';
+import { LucideArrowRight, LucideChevronDown } from '@lucide/angular';
 import { Button } from '../../shared/ui/button';
 import { HeroSheets } from './hero-sheets';
 import { HowItWorks } from './how-it-works';
@@ -8,12 +8,9 @@ import { TemplateFan } from './template-fan';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Button, LucideArrowRight, HeroSheets, TemplateFan, HowItWorks],
+  imports: [RouterLink, Button, LucideArrowRight, LucideChevronDown, HeroSheets, TemplateFan, HowItWorks],
   template: `
-    <section
-      class="flex min-h-[calc(100dvh-5.5rem)] items-center px-5 py-10 sm:px-8"
-      aria-labelledby="hero-heading"
-    >
+    <section class="px-5 py-8 sm:px-8 sm:py-12" aria-labelledby="hero-heading">
       <div class="mx-auto grid w-full max-w-[80rem] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <div class="animate-rise max-w-xl">
           <p class="type-kicker text-green-ink">One career profile</p>
@@ -44,6 +41,24 @@ import { TemplateFan } from './template-fan';
 
         <app-hero-sheets class="animate-rise-delay block" />
       </div>
+
+      <a
+        class="group mx-auto mt-10 flex w-fit flex-col items-center gap-2 text-center no-underline sm:mt-14"
+        routerLink="/"
+        fragment="layouts"
+      >
+        <p class="type-kicker text-green-ink">Keep going</p>
+        <p class="font-display text-3xl tracking-tight text-navy sm:text-4xl">Scroll to the layouts</p>
+        <p class="max-w-md text-sm leading-6 text-muted">
+          The same sample profile, shown as five different pages.
+        </p>
+        <svg
+          lucideChevronDown
+          aria-hidden="true"
+          class="mt-1 text-green transition-transform duration-300 group-hover:translate-y-1"
+          [size]="22"
+        ></svg>
+      </a>
     </section>
 
     <app-template-fan />
