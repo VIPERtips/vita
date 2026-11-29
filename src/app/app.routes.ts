@@ -1,18 +1,23 @@
 import { Routes } from '@angular/router';
-import { canActivateClerk, catchAllRoute } from 'ngx-clerk';
+import { canActivateClerk } from 'ngx-clerk';
 import { environment } from '../environments/environment';
 
 const clerkRoutes: Routes = environment.clerkPublishableKey
   ? [
       {
-        matcher: catchAllRoute('sign-in'),
+        path: 'sign-in',
         loadComponent: () => import('./pages/auth/sign-in').then((module) => module.SignIn),
         title: 'Sign in · Vita',
       },
       {
-        matcher: catchAllRoute('sign-up'),
+        path: 'sign-up',
         loadComponent: () => import('./pages/auth/sign-up').then((module) => module.SignUp),
         title: 'Create account · Vita',
+      },
+      {
+        path: 'sso-callback',
+        loadComponent: () => import('./pages/auth/sso-callback').then((module) => module.SsoCallback),
+        title: 'Signing in · Vita',
       },
       {
         path: 'account',
