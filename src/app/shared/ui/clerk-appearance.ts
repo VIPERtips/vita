@@ -1,4 +1,4 @@
-/** Shared Clerk appearance so auth UI matches CV Studio. */
+/** Shared Clerk appearance so auth UI matches Vita. */
 export const clerkAppearance = {
   variables: {
     colorPrimary: '#1d9e50',

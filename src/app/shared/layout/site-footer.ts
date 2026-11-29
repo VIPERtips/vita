@@ -56,7 +56,7 @@ import { Logo } from '../ui/logo';
         <div
           class="flex flex-wrap justify-between gap-4 border-t border-white/10 py-6 text-sm text-[#9aab98]"
         >
-          <span>© {{ year }} CV Studio. Your story belongs to you.</span>
+          <span>© {{ year }} Vita. Your story belongs to you.</span>
           <span>Privacy and Terms drafts await legal review.</span>
         </div>
       </app-container>

@@ -89,7 +89,7 @@ export class Faq {
         'Start with education, coursework, projects, volunteering, and skills you can support. You are never required to invent employment history.',
     },
     {
-      question: 'Will CV Studio invent information about me?',
+      question: 'Will Vita invent information about me?',
       answer:
         'No. Your confirmed details should be the source of truth. Review every suggested line and only keep facts you can support.',
     },

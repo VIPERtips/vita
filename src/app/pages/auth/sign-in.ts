@@ -75,7 +75,7 @@ import { TextLink } from '../../shared/ui/text-link';
           }
 
           <p class="mt-8 text-sm text-muted">
-            New to CV Studio?
+            New to Vita?
             <a appTextLink routerLink="/sign-up">Get started free</a>
           </p>
 

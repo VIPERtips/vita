@@ -7,35 +7,35 @@ const clerkRoutes: Routes = environment.clerkPublishableKey
       {
         matcher: catchAllRoute('sign-in'),
         loadComponent: () => import('./pages/auth/sign-in').then((module) => module.SignIn),
-        title: 'Sign in · CV Studio',
+        title: 'Sign in · Vita',
       },
       {
         matcher: catchAllRoute('sign-up'),
         loadComponent: () => import('./pages/auth/sign-up').then((module) => module.SignUp),
-        title: 'Create account · CV Studio',
+        title: 'Create account · Vita',
       },
       {
         path: 'account',
         canActivate: [canActivateClerk],
         loadComponent: () => import('./pages/account/account').then((module) => module.Account),
-        title: 'Account · CV Studio',
+        title: 'Account · Vita',
       },
     ]
   : [
       {
         path: 'sign-in',
         loadComponent: () => import('./pages/auth/sign-in').then((module) => module.SignIn),
-        title: 'Sign in · CV Studio',
+        title: 'Sign in · Vita',
       },
       {
         path: 'sign-up',
         loadComponent: () => import('./pages/auth/sign-up').then((module) => module.SignUp),
-        title: 'Create account · CV Studio',
+        title: 'Create account · Vita',
       },
       {
         path: 'account',
         loadComponent: () => import('./pages/auth/sign-in').then((module) => module.SignIn),
-        title: 'Account · CV Studio',
+        title: 'Account · Vita',
       },
     ];
 
@@ -43,22 +43,22 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((module) => module.Home),
-    title: 'CV Studio — Make your story count',
+    title: 'Vita — Make your story count',
   },
   {
     path: 'start',
     loadComponent: () => import('./pages/start/start').then((module) => module.Start),
-    title: 'Build my CV · CV Studio',
+    title: 'Build my CV · Vita',
   },
   {
     path: 'privacy',
     loadComponent: () => import('./pages/legal/privacy').then((module) => module.Privacy),
-    title: 'Privacy Policy · CV Studio',
+    title: 'Privacy Policy · Vita',
   },
   {
     path: 'terms',
     loadComponent: () => import('./pages/legal/terms').then((module) => module.Terms),
-    title: 'Terms and Conditions · CV Studio',
+    title: 'Terms and Conditions · Vita',
   },
   ...clerkRoutes,
 ];

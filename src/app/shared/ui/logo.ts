@@ -24,6 +24,6 @@ import { LucideLayers } from '@lucide/angular';
   `,
 })
 export class Logo {
-  readonly label = input('CV Studio home');
+  readonly label = input('Vita home');
   readonly tone = input<'default' | 'light'>('default');
 }

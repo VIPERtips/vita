@@ -19,7 +19,7 @@ import { TextLink } from '../../shared/ui/text-link';
         </p>
         <div class="mt-10 space-y-5 text-base leading-8 text-muted">
           <p>
-            CV Studio is a working product preview. Features may change. Accounts and sessions are
+            Vita is a working product preview. Features may change. Accounts and sessions are
             provided through Clerk when configured.
           </p>
           <p>
@@ -27,7 +27,7 @@ import { TextLink } from '../../shared/ui/text-link';
             qualifications, employers, dates, or achievements you cannot support.
           </p>
           <p>
-            CV Studio does not guarantee employment, interviews, or acceptance by any applicant
+            Vita does not guarantee employment, interviews, or acceptance by any applicant
             tracking system. Document exports and paid plans will be covered here when those
             features ship.
           </p>

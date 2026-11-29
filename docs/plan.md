@@ -1,4 +1,4 @@
-# Build Plan: CV Studio
+# Build Plan: Vita
 
 `project.md` is the product source of truth. This plan defines build order and scope.
 

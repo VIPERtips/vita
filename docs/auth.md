@@ -1,6 +1,6 @@
 # Authentication (Clerk)
 
-CV Studio uses [ngx-clerk](https://anagstef.github.io/ngx-clerk/) (community Clerk SDK for Angular 20+) with Clerk’s prebuilt sign-in and sign-up UI.
+Vita uses [ngx-clerk](https://anagstef.github.io/ngx-clerk/) (community Clerk SDK for Angular 20+) with Clerk’s prebuilt sign-in and sign-up UI.
 
 ## Local setup
 

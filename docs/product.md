@@ -1,10 +1,10 @@
-# Project Specification: CV Studio
+# Project Specification: Vita
 
 > Working name only. Final product name, domain and brand identity remain undecided.
 
 ## 1. Product Overview
 
-CV Studio is a Zimbabwe-first career-document service that helps students, attachment seekers, graduates, job seekers and working professionals create and maintain career documents.
+Vita is a Zimbabwe-first career-document service that helps students, attachment seekers, graduates, job seekers and working professionals create and maintain career documents.
 
 The core proposition is not “generate one CV and leave.” Users build or import a reusable career profile and use it to create, improve and tailor documents for different opportunities.
 

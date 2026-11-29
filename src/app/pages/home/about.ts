@@ -31,7 +31,7 @@ interface Audience {
             Career documents that stay true to your experience.
           </h2>
           <p class="mt-6 max-w-md text-base leading-8 text-muted">
-            CV Studio is for people applying to real opportunities in Zimbabwe and beyond. You bring
+            Vita is for people applying to real opportunities in Zimbabwe and beyond. You bring
             the facts. We help you shape them — never invent them.
           </p>
 

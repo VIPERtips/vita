@@ -1,4 +1,4 @@
-# CV Studio
+# Vita
 
 Career-document workspace. The product specification is `docs/product.md`. The build order is `docs/plan.md`. Current work is Phase 0: foundation, shared UI, and the homepage hero.
 

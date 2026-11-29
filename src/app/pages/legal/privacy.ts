@@ -19,7 +19,7 @@ import { TextLink } from '../../shared/ui/text-link';
         </p>
         <div class="mt-10 space-y-5 text-base leading-8 text-muted">
           <p>
-            CV Studio aims to collect only the information needed to help you create career
+            Vita aims to collect only the information needed to help you create career
             documents. Authentication is handled by Clerk when you create an account.
           </p>
           <p>
