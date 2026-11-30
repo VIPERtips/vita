@@ -10,7 +10,7 @@ The homepage opens with a full-screen hero that ends on the scroll cue, then a l
 
 After sign-in or sign-up, people go to `/dashboard`. A missing or unfinished career profile opens `/onboarding`, where they can fill it in or skip. Google and LinkedIn names, emails, and photos are prefilled and can be edited. Profiles are stored in Supabase when `NG_APP_SUPABASE_URL` and `NG_APP_SUPABASE_ANON_KEY` are set. Otherwise they stay in this browser. The table migration is `supabase/migrations/20261129183000_create_profiles.sql`.
 
-Do not add checkout, billing, CV generation, a full editor, or admin unless asked.
+A first draft can be built by a guest on `/start`, and by a signed-in person on Tailor and Cover letters. It calls Vertex through `server/generate.mjs` and may use only facts the person wrote. Do not add checkout, billing, a full editor, or admin unless asked.
 
 ## Auth
 

@@ -4,6 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "api": "node server/generate.mjs",
+    "dev": "node server/dev.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -23,6 +25,7 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@lucide/angular": "^1.82.0",
     "@supabase/supabase-js": "^2.119.2",
+    "google-auth-library": "^11.3.4",
     "ngx-clerk": "^1.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

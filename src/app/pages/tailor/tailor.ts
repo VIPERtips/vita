@@ -9,6 +9,8 @@ import {
   type CareerProfile,
 } from '../../shared/profile/career-profile';
 import { ProfileStore } from '../../shared/profile/profile-store';
+import { DraftPanel } from '../../shared/draft/draft-panel';
+import { profileFacts } from '../../shared/draft/draft';
 import { Button } from '../../shared/ui/button';
 
 const stopWords = new Set([
@@ -70,7 +72,7 @@ function tokens(value: string): string[] {
 
 @Component({
   selector: 'app-tailor',
-  imports: [WorkspaceShell, Button, RouterLink, LucideSearch, LucideSparkles],
+  imports: [WorkspaceShell, Button, RouterLink, DraftPanel, LucideSearch, LucideSparkles],
   template: `
     <app-workspace-shell crumb="Tailor to a job" [name]="name()" [imageUrl]="imageUrl()">
       @if (!ready()) {
@@ -108,7 +110,7 @@ function tokens(value: string): string[] {
           }
         </ol>
 
-        <div class="mt-6 grid items-stretch gap-4 lg:grid-cols-2">
+        <div class="mt-6 grid items-stretch gap-4" [class]="stage() === 3 ? '' : 'lg:grid-cols-2'">
           <form class="rounded-[1.5rem] border border-line bg-paper p-5 sm:p-6" (submit)="compare($event)">
             <p class="text-[0.68rem] font-bold tracking-[0.16em] text-green-ink uppercase">01 / The opportunity</p>
             <h2 class="mt-3 font-display text-3xl text-navy">Tell us about the role</h2>
@@ -182,14 +184,21 @@ function tokens(value: string): string[] {
               }
               @case (3) {
                 <p class="text-[0.68rem] font-bold tracking-[0.16em] text-green-ink uppercase">03 / Your draft</p>
-                <h2 class="mt-3 font-display text-3xl text-navy">No draft is written here.</h2>
+                <h2 class="mt-3 font-display text-3xl text-navy">A CV for this role.</h2>
                 <p class="mt-3 text-sm leading-6 text-muted">
-                  This preview only compares words. Your profile stays as you wrote it. Pick a layout when you want
-                  those words on a page.
+                  The layout you pick is the page. Keywords from the vacancy are used only when your profile already
+                  says them.
                 </p>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a class="!rounded-full" appButton routerLink="/onboarding">Review my profile</a>
-                  <a class="!rounded-full" appButton variant="secondary" routerLink="/templates">Browse layouts</a>
+                <div class="mt-5 text-left">
+                  <app-draft-panel
+                    kind="tailor"
+                    [profile]="facts()"
+                    [name]="name()"
+                    [role]="profile()?.targetRole ?? ''"
+                    [focus]="focus()"
+                    [contact]="contact()"
+                    [job]="vacancy()"
+                  />
                 </div>
               }
             }
@@ -218,6 +227,18 @@ export class Tailor {
     return profile ? displayName(profile) : '';
   });
   protected readonly imageUrl = computed(() => this.profile()?.avatarUrl ?? '');
+  protected readonly facts = computed(() => {
+    const profile = this.profile();
+    return profile ? profileFacts(profile) : '';
+  });
+  protected readonly focus = computed(() => situationLabel(this.profile()?.situation ?? ''));
+  protected readonly contact = computed(() => {
+    const profile = this.profile();
+    if (!profile) {
+      return '';
+    }
+    return [profile.email.trim(), profile.location.trim()].filter(Boolean).join(' · ');
+  });
 
   private readonly profileWords = computed(() => {
     const profile = this.profile();
@@ -273,7 +294,7 @@ export class Tailor {
   }
 
   protected go(step: number): void {
-    if (step > 1 && !this.compared()) {
+    if (step === 2 && !this.compared()) {
       this.formError.set('Paste a job description and compare it first.');
       return;
     }

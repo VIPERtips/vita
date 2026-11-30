@@ -11,7 +11,7 @@ import { WorkspaceShell } from '../../shared/layout/workspace-shell';
         Help and getting started
       </h1>
       <p class="mt-3 max-w-xl text-base leading-7 text-muted">
-        Vita keeps one career profile and uses your own words. Nothing on this page writes a CV for you.
+        Vita writes a CV or cover letter only from notes you provide, then places a CV in the layout you pick.
       </p>
       <ul class="mt-6 grid max-w-xl gap-3">
         @for (item of links; track item.href) {
@@ -32,9 +32,9 @@ import { WorkspaceShell } from '../../shared/layout/workspace-shell';
 export class Help {
   protected readonly links = [
     { href: '/onboarding', label: 'Career profile', detail: 'Name, role, and a short summary you can edit.' },
-    { href: '/start', label: 'Build a CV', detail: 'Start a document from your own details.' },
+    { href: '/start', label: 'Build a CV', detail: 'No account needed. Add your notes, a job, and a layout.' },
     { href: '/templates', label: 'CV layouts', detail: 'Look through the page designs.' },
-    { href: '/tailor', label: 'Tailor to a job', detail: 'Compare a vacancy with the words already in your profile.' },
+    { href: '/tailor', label: 'Tailor to a job', detail: 'Build a CV for one vacancy from your career profile.' },
     { href: '/account', label: 'Account', detail: 'Update how you sign in.' },
   ] as const;
 }
