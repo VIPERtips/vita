@@ -42,6 +42,18 @@ export class App {
 
   protected readonly showShell = computed(() => {
     const path = this.url().split('?')[0] ?? '';
-    return !(path.startsWith('/sign-in') || path.startsWith('/sign-up'));
+    return !(
+      path.startsWith('/sign-in') ||
+      path.startsWith('/sign-up') ||
+      path.startsWith('/sso-callback') ||
+      path.startsWith('/sso-continue') ||
+      path.startsWith('/onboarding') ||
+      path.startsWith('/dashboard') ||
+      path.startsWith('/documents') ||
+      path.startsWith('/tailor') ||
+      path.startsWith('/cover-letters') ||
+      path.startsWith('/help') ||
+      path.startsWith('/account')
+    );
   });
 }

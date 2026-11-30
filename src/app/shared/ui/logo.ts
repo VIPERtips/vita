@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <a
-      routerLink="/"
+      [routerLink]="href()"
       class="inline-flex min-h-11 items-center gap-2 pr-1 no-underline"
       [class]="tone() === 'light' ? 'text-paper' : 'text-navy'"
       [attr.aria-label]="label()"
@@ -26,5 +26,6 @@ import { RouterLink } from '@angular/router';
 })
 export class Logo {
   readonly label = input('Vita, home');
+  readonly href = input('/');
   readonly tone = input<'default' | 'light'>('default');
 }
