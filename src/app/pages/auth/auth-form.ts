@@ -15,7 +15,7 @@ interface PasswordRule {
   met: boolean;
 }
 
-const minimumPasswordLength = 6;
+const minimumPasswordLength = 8;
 
 interface PasswordPolicy {
   min_length?: number;
@@ -138,6 +138,7 @@ interface PasswordPolicy {
           />
         </div>
 
+        @if (mode() === 'sign-in' || needsPassword()) {
         <div>
           <label class="mb-2 block text-sm font-semibold text-navy" for="auth-password">Password</label>
           <div class="relative">
@@ -164,7 +165,7 @@ interface PasswordPolicy {
               }
             </button>
           </div>
-          @if (mode() === 'sign-up') {
+          @if (needsPassword()) {
             <ul class="mt-3 grid gap-2" aria-label="Password requirements">
               @for (rule of rules(); track rule.label) {
                 <li class="flex items-center gap-2 text-sm" [class]="rule.met ? 'text-green-ink' : 'text-muted'">
@@ -182,8 +183,9 @@ interface PasswordPolicy {
             </ul>
           }
         </div>
+        }
 
-        @if (mode() === 'sign-up') {
+        @if (needsPassword()) {
           <div>
             <label class="mb-2 block text-sm font-semibold text-navy" for="auth-confirm">Confirm password</label>
             <div class="relative">
@@ -295,6 +297,14 @@ export class AuthForm {
     () => this.password().length > 0 && this.password() === this.confirm(),
   );
 
+  protected readonly needsPassword = computed(() => {
+    const signUp = this.clerk?.client()?.signUp;
+    if (this.mode() !== 'sign-up' || signUp?.status !== 'missing_requirements') {
+      return this.mode() === 'sign-up';
+    }
+    return signUp.missingFields.includes('password');
+  });
+
   protected readonly submitLabel = computed(() => {
     if (this.busy()) {
       return this.mode() === 'sign-in' ? 'Signing in' : 'Creating your account';
@@ -327,7 +337,7 @@ export class AuthForm {
       await attempt.authenticateWithRedirect({
         strategy,
         redirectUrl: '/sso-callback',
-        redirectUrlComplete: '/account',
+        redirectUrlComplete: '/dashboard',
       });
     } catch (error) {
       this.error.set(authMessage(error));
@@ -351,15 +361,15 @@ export class AuthForm {
       this.error.set('Enter a valid email address.');
       return;
     }
-    if (!password) {
+    if ((this.mode() === 'sign-in' || this.needsPassword()) && !password) {
       this.error.set('Enter your password.');
       return;
     }
-    if (this.mode() === 'sign-up' && this.rules().some((rule) => !rule.met)) {
+    if (this.needsPassword() && this.rules().some((rule) => !rule.met)) {
       this.error.set('The password does not meet every requirement yet.');
       return;
     }
-    if (this.mode() === 'sign-up' && password !== this.confirm()) {
+    if (this.needsPassword() && password !== this.confirm()) {
       this.error.set('Those passwords do not match.');
       return;
     }
@@ -431,7 +441,14 @@ export class AuthForm {
     email: string,
     password: string,
   ): Promise<void> {
-    const result = await attempt.create({ username, emailAddress: email, password });
+    const continuing = attempt.status === 'missing_requirements';
+    const result = continuing
+      ? await attempt.update({
+          username,
+          emailAddress: email,
+          ...(password ? { password } : {}),
+        })
+      : await attempt.create({ username, emailAddress: email, password });
     if (result.status === 'complete' && result.createdSessionId) {
       await this.finish(result.createdSessionId);
       return;
@@ -446,7 +463,7 @@ export class AuthForm {
 
   private async finish(sessionId: string): Promise<void> {
     await this.clerk?.setActive({ session: sessionId });
-    await this.router.navigateByUrl('/account');
+    await this.router.navigateByUrl('/dashboard');
   }
 
   private passwordSettings(): PasswordPolicy | undefined {

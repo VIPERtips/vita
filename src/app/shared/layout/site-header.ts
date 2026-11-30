@@ -117,10 +117,10 @@ interface NavItem {
         <ng-container *clerkSignedIn>
           <a
             class="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-semibold text-navy no-underline hover:text-green-ink"
-            routerLink="/account"
+            routerLink="/dashboard"
             (click)="close()"
           >
-            Account
+            Dashboard
           </a>
           <a
             appButton

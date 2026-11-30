@@ -4,11 +4,13 @@ Applies when working under `src/app`. Coding standards stay in the root `AGENTS.
 
 ## Current phase
 
-Phase 1 landing plus Clerk auth shell, plus an approved pricing preview page.
+Phase 1 landing plus Clerk auth, a first-login career profile, a simple dashboard, and an approved pricing preview page.
 
 The homepage opens with a full-screen hero that ends on the scroll cue, then a large swipeable CV layout section, then How Vita works. Templates, About us, and Pricing are their own routes. FAQ sits in the footer. Primary create CTA is “Build my CV” and goes to `/start`.
 
-Do not add checkout, billing, full CV editor, backend profile storage, or admin unless asked.
+After sign-in or sign-up, people go to `/dashboard`. A missing or unfinished career profile opens `/onboarding`, where they can fill it in or skip. Google and LinkedIn names, emails, and photos are prefilled and can be edited. Profiles are stored in Supabase when `NG_APP_SUPABASE_URL` and `NG_APP_SUPABASE_ANON_KEY` are set. Otherwise they stay in this browser. The table migration is `supabase/migrations/20261129183000_create_profiles.sql`.
+
+Do not add checkout, billing, CV generation, a full editor, or admin unless asked.
 
 ## Auth
 
