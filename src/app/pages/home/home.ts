@@ -16,18 +16,17 @@ import { TemplateFan } from './template-fan';
     >
       <div class="mx-auto grid w-full max-w-[80rem] flex-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <div class="animate-rise max-w-xl">
-          <p class="type-kicker text-green-ink">For your next application</p>
+
           <h1 id="hero-heading" class="type-display mt-4 text-balance text-navy">
-            Your experience. <span class="text-green">A CV that gets noticed.</span>
+             Create a CV <span class="text-green">that gets noticed.</span>
           </h1>
           <p class="mt-5 max-w-md text-base leading-7 text-muted sm:text-lg">
-            Add your education, projects, and work once. Vita helps you turn that into a
-            professional CV you can adapt when a new opportunity comes up.
+              Add your details, choose a design and create a professional CV.
+            Update it whenever your experience changes or you're applying for a new job.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a appButton size="lg" routerLink="/start" class="!rounded-full">
-              Build my CV
-              <svg lucideArrowRight aria-hidden="true" [size]="18"></svg>
+              Create my CV <svg lucideArrowRight aria-hidden="true" [size]="18"></svg>
             </a>
             <a
               appButton
@@ -35,9 +34,9 @@ import { TemplateFan } from './template-fan';
               size="lg"
               class="!rounded-full"
               routerLink="/"
-              fragment="how-it-works"
+              fragment="layouts"
             >
-              See how it works
+              Explore CV designs
             </a>
           </div>
         </div>
@@ -45,16 +44,22 @@ import { TemplateFan } from './template-fan';
         <app-hero-sheets class="animate-rise-delay block" />
       </div>
 
-      <a
-        class="group mx-auto mt-6 flex w-fit shrink-0 flex-col items-center gap-1.5 text-center no-underline"
+    <a
+        class="group mx-auto mt-8 flex w-fit shrink-0 flex-col items-center gap-1.5 text-center no-underline"
         routerLink="/"
         fragment="layouts"
+        aria-label="Explore CV designs"
       >
-        <p class="type-kicker text-green-ink">Keep going</p>
-        <p class="font-display text-3xl tracking-tight text-navy sm:text-4xl">See the CV layouts</p>
-        <p class="max-w-md text-sm leading-6 text-muted">
-          Five designs, one sample profile. Yours will use your own details.
+        <p class="type-kicker text-green-ink">Find your style</p>
+
+        <p class="font-display text-3xl tracking-tight text-navy sm:text-4xl">
+          Choose a CV design
         </p>
+
+        <p class="max-w-md text-sm leading-6 text-muted">
+          Preview the designs and pick the one you like.
+        </p>
+
         <svg
           lucideChevronDown
           aria-hidden="true"
