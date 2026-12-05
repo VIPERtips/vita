@@ -86,3 +86,50 @@ export function profileNudge(progress: number): string {
 export function displayName(profile: Pick<CareerProfile, 'firstName' | 'lastName'>): string {
   return [profile.firstName.trim(), profile.lastName.trim()].filter(Boolean).join(' ');
 }
+
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  qualification: string;
+  field: string;
+  start: string;
+  end: string;
+  current: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  kind: 'job' | 'attachment' | 'internship' | 'freelance' | 'volunteer';
+  title: string;
+  employer: string;
+  start: string;
+  end: string;
+  current: boolean;
+  description: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  name: string;
+  link: string;
+  description: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  year: string;
+}
+
+export interface CareerProfile {
+  phone?: string;
+  website?: string;
+  linkedin?: string;
+  education?: EducationItem[];
+  experience?: ExperienceItem[];
+  projects?: ProjectItem[];
+  skills?: string[];
+  certifications?: CertificationItem[];
+}

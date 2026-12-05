@@ -37,6 +37,7 @@ export class ProfileStore {
         'user_id, first_name, last_name, email, situation, target_role, location, summary, avatar_url, onboarded',
       )
       .eq('user_id', userId)
+      .abortSignal(AbortSignal.timeout(15000))
       .maybeSingle();
 
     if (error) {

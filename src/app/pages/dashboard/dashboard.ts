@@ -84,26 +84,17 @@ import { CvImportGate } from '../../shared/ui/cv-import';
         <div class="mt-6 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.55fr)_20.5rem]">
           <article class="flex flex-col overflow-hidden rounded-[1.75rem] bg-navy px-6 py-7 text-paper sm:px-8 sm:py-8 lg:flex-row lg:items-stretch lg:gap-4">
             <div class="flex min-w-0 flex-1 flex-col">
-              <p
-                class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.65rem] font-bold tracking-[0.14em] text-paper uppercase"
-              >
-                <svg lucideSparkles class="text-green-bright" aria-hidden="true" [size]="12"></svg>
-                For your next application
-              </p>
               <h2 class="mt-5 max-w-md font-display text-[2.15rem] leading-[1.02] font-medium text-balance sm:text-5xl">
                 Your experience.
                 <span class="mt-1 block text-green-bright">A CV that gets noticed.</span>
               </h2>
-              <p class="mt-4 max-w-sm text-sm leading-6 text-paper/75">
-                Add your education, projects, and work once. Shape it for every opportunity.
-              </p>
               <div class="mt-6 flex flex-wrap gap-3">
                 <a class="cursor-pointer !rounded-full" appButton routerLink="/start">
                   Build my CV
                   <svg lucideArrowRight aria-hidden="true" [size]="16"></svg>
                 </a>
                 <button
-                  class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#101a33] px-5 text-sm font-semibold text-paper hover:bg-[#182644] focus-visible:outline-2 focus-visible:outline-green-bright"
+                  class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#101a33] px-5 text-sm font-semibold text-paper hover:bg-[#182644] focus-visible:outline-2 focus-visible:outline-green-bright mb-5"
                   type="button"
                   (click)="importer.open.set(true)"
                 >
@@ -172,7 +163,7 @@ import { CvImportGate } from '../../shared/ui/cv-import';
                 <p class="mt-1 text-sm leading-6 text-muted">{{ statusDetail() }}</p>
               </div>
             </div>
-            <ul class="mt-4 grid gap-1.5 border-t border-line pt-4" aria-label="Profile checklist">
+            <ul class="mt-4 grid gap-1.5 border-t border-line pt-4 mb-5" aria-label="Profile checklist">
               @for (item of checklist(); track item.label) {
                 <li class="flex items-center gap-2 text-sm" [class]="item.done ? 'text-navy' : 'text-muted'">
                   <span
