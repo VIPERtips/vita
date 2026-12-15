@@ -36,7 +36,7 @@ interface Step {
               @if (!started()) {
                 <button
                   type="button"
-                  class="inline-flex size-16 items-center justify-center rounded-full bg-green text-white transition-colors hover:bg-green-dark"
+                  class="inline-flex size-16 items-center justify-center rounded-full bg-green text-white transition-colors hover:bg-green-dark cursor-pointer"
                   (click)="started.set(true)"
                 >
                   <svg lucidePlay aria-hidden="true" [size]="26"></svg>
