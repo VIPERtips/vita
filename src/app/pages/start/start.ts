@@ -1,18 +1,9 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  LucideArrowLeft,
-  LucideArrowRight,
-  LucideBriefcase,
-  LucideBookOpen,
-  LucideCheck,
-  LucideGraduationCap,
-  LucideRefreshCw,
-} from '@lucide/angular';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ClerkService } from 'ngx-clerk';
 import { map } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { cvTemplates } from '../../shared/cv-templates';
 import { DraftPanel } from '../../shared/draft/draft-panel';
 import { displayName, situationLabel } from '../../shared/profile/career-profile';
@@ -21,428 +12,614 @@ import { Button } from '../../shared/ui/button';
 import { Control, Field } from '../../shared/ui/field';
 import { TextLink } from '../../shared/ui/text-link';
 
-interface PathOption {
-  id: string;
-  label: string;
-  hint: string;
-  icon: 'study' | 'grad' | 'work' | 'change';
-}
-
 @Component({
   selector: 'app-start',
-  imports: [
-    FormsModule,
-    RouterLink,
-    Button,
-    Field,
-    Control,
-    TextLink,
-    DraftPanel,
-    LucideArrowLeft,
-    LucideArrowRight,
-    LucideBriefcase,
-    LucideCheck,
-    LucideGraduationCap,
-    LucideRefreshCw,
-    LucideBookOpen,
-  ],
+  imports: [FormsModule, RouterLink, Button, Field, Control, TextLink, DraftPanel],
   template: `
-    <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-      <a appTextLink routerLink="/">Back to home</a>
+    <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a appTextLink routerLink="/">Back to home</a>
+        <span class="text-xs font-semibold tracking-wider text-muted">VITA DOCUMENT STUDIO</span>
+      </div>
 
-      <nav class="mt-5" aria-label="Steps">
-        <ol class="grid grid-cols-3 gap-1.5 sm:gap-2">
-          @for (label of steps; track label; let i = $index) {
-            <li class="min-w-0">
-              <button
-                class="flex w-full min-w-0 items-center gap-2 rounded-2xl px-2 py-2 text-left disabled:cursor-default sm:px-3"
-                [class]="step() === i + 1 ? 'bg-paper shadow-[0_12px_30px_-22px_rgba(11,23,56,0.7)]' : ''"
-                type="button"
-                [disabled]="i + 1 > step()"
-                [attr.aria-current]="step() === i + 1 ? 'step' : null"
-                (click)="jump(i + 1)"
-              >
-                <span
-                  class="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold"
-                  [class]="
-                    step() > i + 1
-                      ? 'bg-green text-white'
-                      : step() === i + 1
-                        ? 'bg-navy text-paper'
-                        : 'bg-line text-muted'
-                  "
-                >
-                  @if (step() > i + 1) {
-                    <svg lucideCheck aria-hidden="true" [size]="13"></svg>
-                  } @else {
-                    {{ i + 1 }}
-                  }
-                </span>
-                <span class="truncate text-xs font-semibold sm:text-sm" [class]="step() === i + 1 ? 'text-navy' : 'text-muted'">
-                  {{ label }}
-                </span>
-              </button>
-            </li>
-          }
-        </ol>
-        <div
-          class="mt-2 h-1.5 overflow-hidden rounded-full bg-line"
-          role="progressbar"
-          aria-valuemin="1"
-          aria-valuemax="3"
-          [attr.aria-valuenow]="step()"
-          [attr.aria-label]="'Step ' + step() + ' of 3'"
-        >
-          <div class="h-full rounded-full bg-green transition-[width] duration-300 motion-reduce:transition-none" [style.width.%]="(step() / 3) * 100"></div>
+      <header class="mt-8 max-w-3xl">
+        <p class="type-kicker text-green-ink">YOUR NEXT OPPORTUNITY STARTS HERE</p>
+        <h1 class="mt-3 font-display text-3xl leading-tight text-navy sm:text-5xl">
+          Let's build a CV that gets you noticed.
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-7 text-muted">
+          Start with your career profile, tell us what you're applying for, and let Vita organise your experience into a CV that fits.
+        </p>
+      </header>
+
+      @if (profileLoading()) {
+        <div class="mt-8 rounded-3xl border border-line bg-paper p-6 sm:p-8" role="status" aria-live="polite">
+          <div class="animate-pulse space-y-4 motion-reduce:animate-none">
+            <div class="h-5 w-40 rounded bg-line"></div>
+            <div class="h-12 w-full rounded-xl bg-line"></div>
+            <div class="h-12 w-3/4 rounded-xl bg-line"></div>
+          </div>
+          <p class="mt-4 text-sm text-muted">Preparing your career profile...</p>
         </div>
-      </nav>
+      } @else {
+        @if (profileError()) {
+          <p class="mt-8 rounded-2xl border border-line bg-surface p-4 text-sm leading-6 text-navy" role="status">
+            {{ profileError() }}
+          </p>
+        }
 
-      <div
-        class="mt-5 items-start gap-5"
-        [class]="step() < 3 ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_18rem]' : ''"
-      >
-        <section class="min-w-0 rounded-[1.75rem] border border-line bg-paper p-4 shadow-[0_18px_50px_-36px_rgba(11,23,56,0.55)] sm:p-6 lg:p-8">
-          @if (step() === 1) {
-            <div class="animate-rise">
-              <p class="type-kicker text-green-ink">Step 1 of 3</p>
-              <h1 id="start-heading" class="mt-3 font-display text-3xl text-balance text-navy sm:text-4xl">
-                What should this CV focus on?
-              </h1>
-              <p class="mt-3 max-w-2xl text-base leading-7 text-muted">
-                Choose the closest match. This decides what appears first. Vita will not invent jobs, dates, or qualifications.
-              </p>
+        <div class="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+          <div class="min-w-0 space-y-6">
+            <section class="overflow-hidden rounded-3xl border border-line bg-paper">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-5 sm:px-7">
+                <div class="min-w-0">
+                  <p class="type-kicker text-green-ink">01 / YOUR CAREER PROFILE</p>
+                  <h2 class="mt-2 text-xl font-semibold text-navy">Your information</h2>
+                  <p class="mt-1 text-sm text-muted">Everything Vita needs to understand your experience.</p>
+                </div>
 
-              <div class="mt-6 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="What this CV should focus on">
-                @for (option of paths; track option.id) {
-                  <button
-                    type="button"
-                    role="radio"
-                    class="flex min-h-36 flex-col items-start rounded-[1.25rem] border px-4 py-4 text-left"
-                    [class]="
-                      path() === option.label
-                        ? 'border-green bg-green-soft'
-                        : 'border-line bg-paper hover:border-green/50'
-                    "
-                    [attr.aria-checked]="path() === option.label"
-                    (click)="path.set(option.label)"
-                  >
-                    <span class="flex w-full items-center justify-between gap-3">
-                      <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-paper text-green-ink shadow-[0_0_0_1px_rgba(227,232,223,1)]">
-                        @switch (option.icon) {
-                          @case ('study') {
-                            <svg lucideBookOpen aria-hidden="true" [size]="18"></svg>
-                          }
-                          @case ('grad') {
-                            <svg lucideGraduationCap aria-hidden="true" [size]="18"></svg>
-                          }
-                          @case ('work') {
-                            <svg lucideBriefcase aria-hidden="true" [size]="18"></svg>
-                          }
-                          @case ('change') {
-                            <svg lucideRefreshCw aria-hidden="true" [size]="18"></svg>
-                          }
-                        }
-                      </span>
-                      @if (path() === option.label) {
-                        <span class="flex size-6 items-center justify-center rounded-full bg-green text-white">
-                          <svg lucideCheck aria-hidden="true" [size]="14"></svg>
-                        </span>
-                      }
-                    </span>
-                    <span class="mt-4 block text-sm font-semibold text-navy">{{ option.label }}</span>
-                    <span class="mt-1 block text-sm leading-6 text-muted">{{ option.hint }}</span>
-                  </button>
+                @if (hasSavedProfile()) {
+                  <span class="rounded-full bg-green-soft px-3 py-1.5 text-xs font-semibold text-green-ink">
+                    Saved profile
+                  </span>
+                } @else {
+                  <span class="rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-muted">
+                    New profile
+                  </span>
                 }
               </div>
 
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button appButton class="w-full !rounded-full sm:w-auto" type="button" [disabled]="!path()" (click)="step.set(2)">
-                  Continue to your notes
-                  <svg lucideArrowRight aria-hidden="true" [size]="17"></svg>
+              <div class="p-5 sm:p-7">
+                @if (hasSavedProfile() && !editingProfile()) {
+                  <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+                    <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-green-soft text-xl font-bold text-green-ink">
+                      {{ initials() }}
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <h3 class="break-words text-lg font-semibold text-navy">{{ fullName() }}</h3>
+                      <p class="mt-1 text-sm text-muted">{{ headline() || path() || 'Career profile' }}</p>
+                      <p class="mt-2 break-words text-xs text-muted">
+                        {{ contact() || 'No contact details provided' }}
+                      </p>
+                    </div>
+
+                    <button
+                      appButton
+                      type="button"
+                      variant="ghost"
+                      class="w-full !rounded-full sm:w-auto cursor-pointer"
+                      (click)="editingProfile.set(true)"
+                    >
+                      Edit profile details
+                    </button>
+                  </div>
+
+                  <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-2xl bg-surface p-4">
+                      <p class="text-xs text-muted">Profile</p>
+                      <p class="mt-1 text-sm font-semibold text-navy">Available</p>
+                    </div>
+                    <div class="rounded-2xl bg-surface p-4">
+                      <p class="text-xs text-muted">Career details</p>
+                      <p class="mt-1 text-sm font-semibold text-navy">
+                        {{ notes().trim() ? 'Added' : 'Not added' }}
+                      </p>
+                    </div>
+                    <div class="rounded-2xl bg-surface p-4">
+                      <p class="text-xs text-muted">CV layout</p>
+                      <p class="mt-1 text-sm font-semibold text-navy">{{ layoutName() }}</p>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <app-field label="Full name" controlId="full-name">
+                      <input
+                        id="full-name"
+                        appControl
+                        name="fullName"
+                        autocomplete="name"
+                        required
+                        placeholder="Your full name"
+                        [ngModel]="fullName()"
+                        (ngModelChange)="fullName.set($event)"
+                      />
+                    </app-field>
+
+                    <app-field label="Email address" controlId="email">
+                      <input
+                        id="email"
+                        appControl
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="you@example.com"
+                        [ngModel]="email()"
+                        (ngModelChange)="email.set($event)"
+                      />
+                    </app-field>
+
+                    <app-field label="Phone number" controlId="phone">
+                      <input
+                        id="phone"
+                        appControl
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        placeholder="+263..."
+                        [ngModel]="phone()"
+                        (ngModelChange)="phone.set($event)"
+                      />
+                    </app-field>
+
+                    <app-field label="Location" controlId="location">
+                      <input
+                        id="location"
+                        appControl
+                        name="location"
+                        autocomplete="address-level2"
+                        placeholder="Harare, Zimbabwe"
+                        [ngModel]="location()"
+                        (ngModelChange)="location.set($event)"
+                      />
+                    </app-field>
+
+                    <app-field label="Professional headline" controlId="headline">
+                      <input
+                        id="headline"
+                        appControl
+                        name="headline"
+                        placeholder="Business Systems Student"
+                        [ngModel]="headline()"
+                        (ngModelChange)="headline.set($event)"
+                      />
+                    </app-field>
+
+                    <app-field label="Career stage" controlId="focus">
+                      <select
+                        id="focus"
+                        appControl
+                        name="focus"
+                        [ngModel]="path()"
+                        (ngModelChange)="path.set($event)"
+                      >
+                        <option value="">Choose your career stage</option>
+                        <option value="Student or attachment">Student or attachment</option>
+                        <option value="Recent graduate">Recent graduate</option>
+                        <option value="Working professional">Working professional</option>
+                        <option value="Changing careers">Changing careers</option>
+                      </select>
+                    </app-field>
+
+                    <div class="sm:col-span-2">
+                      <app-field
+                        label="Experience, education, skills and projects"
+                        controlId="notes"
+                        hint="Include organisations, qualifications, dates, responsibilities and achievements. You can write naturally."
+                      >
+                        <textarea
+                          id="notes"
+                          appControl
+                          name="notes"
+                          rows="8"
+                          class="min-h-48 resize-y"
+                          placeholder="I am studying Business Management Systems Design and Applications at the University of Zimbabwe. I have experience developing Java and Spring Boot applications during my software development internship. I have worked with REST APIs, Angular, React and database systems..."
+                          [ngModel]="notes()"
+                          (ngModelChange)="notes.set($event)"
+                        ></textarea>
+                      </app-field>
+                    </div>
+                  </div>
+
+                  @if (hasSavedProfile()) {
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                      <p class="text-xs text-muted">Your changes will be used for this CV.</p>
+                      <button appButton variant="ghost" type="button" (click)="editingProfile.set(false)" class="w-full !rounded-full sm:w-auto cursor-pointer">
+                        Done editing
+                      </button>
+                    </div>
+                  }
+                }
+              </div>
+            </section>
+
+            <section class="rounded-3xl border border-line bg-paper p-5 sm:p-7">
+              <p class="type-kicker text-green-ink">02 / YOUR OPPORTUNITY</p>
+              <h2 id="opportunity-title" class="mt-2 text-xl font-semibold text-navy">What are you applying for?</h2>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                Tailor your CV to a specific opportunity or create a general CV for your next application.
+              </p>
+
+              <div class="mt-5 grid gap-3 sm:grid-cols-2" role="group" aria-labelledby="opportunity-title">
+                <button
+                  type="button"
+                  class="rounded-2xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-green focus-visible:outline-none"
+                  [class]="mode() === 'tailored' ? 'border-green bg-green-soft' : 'border-line hover:border-green/50'"
+                  [attr.aria-pressed]="mode() === 'tailored'"
+                  (click)="mode.set('tailored')"
+                >
+                  <span class="text-sm font-semibold text-navy">Specific job</span>
+                  <span class="mt-1 block text-xs leading-5 text-muted">Adapt your CV to a particular vacancy.</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="rounded-2xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-green focus-visible:outline-none"
+                  [class]="mode() === 'general' ? 'border-green bg-green-soft' : 'border-line hover:border-green/50'"
+                  [attr.aria-pressed]="mode() === 'general'"
+                  (click)="mode.set('general')"
+                >
+                  <span class="text-sm font-semibold text-navy">General CV</span>
+                  <span class="mt-1 block text-xs leading-5 text-muted">Build a CV without a specific vacancy.</span>
                 </button>
               </div>
-            </div>
-          } @else if (step() === 2) {
-            <div class="animate-rise">
-              <p class="type-kicker text-green-ink">Step 2 of 3</p>
-              <h1 id="start-heading" class="mt-3 font-display text-3xl text-balance text-navy sm:text-4xl">
-                What can this CV say?
-              </h1>
-              <p class="mt-3 max-w-2xl text-base leading-7 text-muted">
-                You chose <span class="font-semibold text-navy">{{ path() }}</span>. Write only what is true. No account is
-                required.
-              </p>
 
-              <form class="mt-6 grid gap-5 sm:grid-cols-2" (ngSubmit)="goJob()">
-                <app-field label="Full name" controlId="full-name" hint="The name at the top of the CV.">
-                  <input
-                    id="full-name"
-                    appControl
-                    name="fullName"
-                    type="text"
-                    autocomplete="name"
-                    required
-                    placeholder="Your full name"
-                    [ngModel]="fullName()"
-                    (ngModelChange)="fullName.set($event)"
-                  />
-                </app-field>
-                <app-field label="Email" controlId="email" hint="Optional. Printed only if you type it.">
-                  <input
-                    id="email"
-                    appControl
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="you@email.com"
-                    [ngModel]="email()"
-                    (ngModelChange)="email.set($event)"
-                  />
-                </app-field>
-                <app-field label="Location" controlId="location" hint="Optional. Town or city.">
-                  <input
-                    id="location"
-                    appControl
-                    name="location"
-                    type="text"
-                    placeholder="Harare"
-                    [ngModel]="location()"
-                    (ngModelChange)="location.set($event)"
-                  />
-                </app-field>
-                <app-field label="Role you are applying for" controlId="target-role">
-                  <input
-                    id="target-role"
-                    appControl
-                    name="targetRole"
-                    type="text"
-                    placeholder="Graduate software developer"
-                    [ngModel]="targetRole()"
-                    (ngModelChange)="targetRole.set($event)"
-                  />
-                </app-field>
-                <div class="sm:col-span-2">
-                  <app-field
-                    label="What you have actually done"
-                    controlId="notes"
-                    hint="Jobs, study, projects, and dates. Leave out anything you cannot stand behind."
-                  >
-                    <textarea
-                      id="notes"
+              @if (mode() === 'tailored') {
+                <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                  <app-field label="Target job title" controlId="target-role">
+                    <input
+                      id="target-role"
                       appControl
-                      name="notes"
-                      rows="7"
-                      required
-                      class="min-h-40 resize-y"
-                      placeholder="BSc student at the University of Zimbabwe, 2023 to 2027. Built a stock tracker for a campus shop."
-                      [ngModel]="notes()"
-                      (ngModelChange)="notes.set($event)"
-                    ></textarea>
+                      name="targetRole"
+                      placeholder="Graduate Business Analyst"
+                      [ngModel]="targetRole()"
+                      (ngModelChange)="targetRole.set($event)"
+                    />
                   </app-field>
+
+                  <app-field label="Company name" controlId="company">
+                    <input
+                      id="company"
+                      appControl
+                      name="company"
+                      placeholder="Company name (optional)"
+                      [ngModel]="company()"
+                      (ngModelChange)="company.set($event)"
+                    />
+                  </app-field>
+
+                  <div class="sm:col-span-2">
+                    <app-field
+                      label="Job description"
+                      controlId="job"
+                      hint="Paste the vacancy to help Vita identify relevant requirements. You can also continue without it."
+                    >
+                      <textarea
+                        id="job"
+                        appControl
+                        name="job"
+                        rows="7"
+                        class="min-h-40 resize-y"
+                        placeholder="We are looking for a graduate business analyst with experience in business processes, data analysis, communication and systems development..."
+                        [ngModel]="job()"
+                        (ngModelChange)="job.set($event)"
+                      ></textarea>
+                    </app-field>
+                  </div>
                 </div>
-                @if (notesMissing()) {
-                  <p class="text-sm text-green-ink sm:col-span-2" role="alert">
-                    Add your name and a few true lines about your experience.
+              } @else {
+                <div class="mt-5 rounded-2xl bg-surface p-4">
+                  <p class="text-sm font-semibold text-navy">Building a general CV</p>
+                  <p class="mt-1 text-sm leading-6 text-muted">
+                    Vita will organise your experience around your career stage, qualifications, skills and achievements without targeting a specific vacancy.
                   </p>
-                }
-                <div class="flex flex-col-reverse gap-3 sm:col-span-2 sm:flex-row sm:items-center">
-                  <button appButton variant="ghost" class="w-full !rounded-full sm:w-auto" type="button" (click)="step.set(1)">
-                    <svg lucideArrowLeft aria-hidden="true" [size]="16"></svg>
-                    Back
-                  </button>
-                  <button appButton class="w-full !rounded-full sm:w-auto" type="submit">
-                    Continue to the job
-                    <svg lucideArrowRight aria-hidden="true" [size]="17"></svg>
-                  </button>
                 </div>
-              </form>
-            </div>
-          } @else {
-            <div class="animate-rise">
-              <p class="type-kicker text-green-ink">Step 3 of 3</p>
-              <h1 id="start-heading" class="mt-3 font-display text-3xl text-balance text-navy sm:text-4xl">
-                Which job is this for?
-              </h1>
-              <p class="mt-3 max-w-2xl text-base leading-7 text-muted">
-                Paste the vacancy. The draft uses its keywords only where they match the notes you wrote, and it uses the
-                layout you pick.
-              </p>
+              }
+            </section>
 
-              <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
+            <section class="rounded-3xl border border-line bg-paper p-5 sm:p-7">
+              <div class="flex flex-wrap items-end justify-between gap-3">
                 <div class="min-w-0">
-                  <label class="block text-sm font-semibold text-navy" for="job">Job description</label>
-                  <textarea
-                    id="job"
-                    class="mt-2 min-h-52 w-full resize-y rounded-2xl border border-line bg-surface px-4 py-3 text-base leading-6 text-navy placeholder:text-muted focus-visible:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:min-h-72"
-                    placeholder="Paste the role, requirements, and responsibilities."
-                    [value]="job()"
-                    (input)="job.set(text($event))"
-                  ></textarea>
-                  <button appButton class="mt-4 w-full !rounded-full sm:w-auto" variant="ghost" type="button" (click)="step.set(2)">
-                    <svg lucideArrowLeft aria-hidden="true" [size]="16"></svg>
-                    Back to your notes
-                  </button>
+                  <p class="type-kicker text-green-ink">03 / YOUR DESIGN</p>
+                  <h2 id="layout-title" class="mt-2 text-xl font-semibold text-navy">Choose your CV layout</h2>
+                  <p class="mt-1 text-sm leading-6 text-muted">You can change this later without losing your details.</p>
                 </div>
+                <p class="rounded-full bg-green-soft px-3 py-1.5 text-xs font-semibold text-green-ink" aria-live="polite">
+                  Selected: {{ layoutName() }}
+                </p>
+              </div>
 
+              <div class="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="layout-title">
+                @for (template of templates; track template.id) {
+                  <label class="relative block cursor-pointer">
+                    <input
+                      class="peer sr-only"
+                      type="radio"
+                      name="cv-layout"
+                      [value]="template.id"
+                      [checked]="templateId() === template.id"
+                      (change)="selectTemplate(template.id)"
+                    />
+                    <span
+                      class="flex gap-3 rounded-2xl border p-3 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-green peer-focus-visible:ring-offset-2 sm:flex-col sm:p-3.5"
+                      [class]="templateId() === template.id
+                        ? 'border-green bg-green-soft'
+                        : 'border-line bg-paper hover:border-green/50 hover:bg-surface'"
+                    >
+                      <span
+                        class="grid h-24 w-[4.5rem] shrink-0 place-items-center rounded-xl bg-surface sm:h-32 sm:w-full"
+                        aria-hidden="true"
+                      >
+                        <span class="flex h-[4.5rem] w-12 flex-col gap-1 rounded-sm bg-paper p-1.5 shadow-sm ring-1 ring-line sm:h-24 sm:w-[4.5rem] sm:gap-1.5 sm:p-2">
+                          <span
+                            class="h-1.5 w-8 rounded-full sm:h-2 sm:w-12"
+                            [class]="templateId() === template.id ? 'bg-green' : 'bg-navy/60'"
+                          ></span>
+                          <span class="h-1 w-full rounded-full bg-line"></span>
+                          <span class="h-1 w-5/6 rounded-full bg-line"></span>
+                          <span class="h-1 w-full rounded-full bg-line"></span>
+                          <span class="h-1 w-2/3 rounded-full bg-line"></span>
+                        </span>
+                      </span>
+
+                      <span class="min-w-0 flex-1 pr-6 sm:pr-0">
+                        <span class="block text-sm font-semibold text-navy">{{ template.name }}</span>
+                        <span class="mt-1 block text-xs leading-5 text-muted">{{ template.summary }}</span>
+                      </span>
+                    </span>
+
+                    @if (templateId() === template.id) {
+                      <span
+                        class="absolute top-3 right-3 grid size-5 place-items-center rounded-full bg-green text-white"
+                        aria-hidden="true"
+                      >
+                        <svg class="size-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m5 10 3.5 3.5L15 6.5" />
+                        </svg>
+                      </span>
+                    }
+                  </label>
+                }
+              </div>
+            </section>
+
+            <section class="rounded-3xl border border-line bg-paper p-5 sm:p-7">
+              <div>
+                <p class="type-kicker text-green-ink">04 / GENERATE</p>
+                <h2 class="mt-2 text-xl font-semibold text-navy">Ready when you are.</h2>
+                <p class="mt-1 text-sm leading-6 text-muted">Review your details and generate your CV.</p>
+              </div>
+
+              @if (validationMessage()) {
+                <p class="mt-4 rounded-xl border border-line bg-surface p-3 text-sm leading-6 text-navy" role="status">
+                  {{ validationMessage() }}
+                </p>
+              }
+
+              <div
+                class="mt-5 transition-opacity"
+                [class.opacity-60]="validationMessage()"
+                [attr.inert]="validationMessage() ? '' : null"
+              >
                 <app-draft-panel
                   kind="cv"
                   [profile]="facts()"
                   [name]="fullName()"
-                  [role]="targetRole()"
+                  [role]="draftRole()"
                   [focus]="path()"
                   [contact]="contact()"
-                  [job]="job()"
+                  [job]="mode() === 'tailored' ? job() : ''"
                   [initialTemplate]="templateId()"
                 />
               </div>
-            </div>
-          }
-        </section>
+            </section>
+          </div>
 
-        @if (step() < 3) {
-          <aside class="mt-4 rounded-[1.75rem] border border-line bg-paper p-5 lg:sticky lg:top-24 lg:mt-0">
-            <p class="type-kicker text-green-ink">So far</p>
-            <dl class="mt-4 grid gap-4 text-sm">
-              <div>
-                <dt class="font-semibold text-navy">Focus</dt>
-                <dd class="mt-1 leading-6 text-muted">{{ path() || 'Not chosen yet' }}</dd>
+          <aside class="space-y-4 lg:sticky lg:top-8">
+            <section class="rounded-3xl border border-line bg-paper p-5">
+              <p class="type-kicker text-green-ink">YOUR APPLICATION</p>
+              <h2 class="mt-3 text-lg font-semibold text-navy">CV overview</h2>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <div>
+                  <p class="text-xs text-muted">Candidate</p>
+                  <p class="mt-1 break-words text-sm font-semibold text-navy">{{ fullName().trim() || 'Your name' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-muted">Career stage</p>
+                  <p class="mt-1 text-sm font-semibold text-navy">{{ path() || 'Not specified' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-muted">Target opportunity</p>
+                  <p class="mt-1 break-words text-sm font-semibold text-navy">
+                    {{ mode() === 'general' ? 'General CV' : (targetRole() || 'Not specified') }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-muted">Document design</p>
+                  <p class="mt-1 text-sm font-semibold text-navy">{{ layoutName() }}</p>
+                </div>
               </div>
-              <div>
-                <dt class="font-semibold text-navy">Name</dt>
-                <dd class="mt-1 leading-6 break-words text-muted">{{ fullName().trim() || 'Added on the next step' }}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-navy">Layout</dt>
-                <dd class="mt-1 leading-6 text-muted">{{ layoutName() }}</dd>
-              </div>
-            </dl>
-            <p class="mt-5 text-sm leading-6 text-muted">
-              Only the notes you type can appear on the page. A vacancy keyword is used when your notes already say it.
-            </p>
+            </section>
+
+            <section class="rounded-3xl border border-line bg-surface p-5">
+              <h3 class="text-sm font-semibold text-navy">A note about accuracy</h3>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                Vita uses the information you provide. It can improve how your experience is presented, but it should never invent qualifications, employment history or achievements.
+              </p>
+            </section>
+
+            <section class="rounded-3xl border border-line bg-paper p-5">
+              <h3 class="text-sm font-semibold text-navy">Your next steps</h3>
+              <ol class="mt-4 space-y-3 text-sm text-muted">
+                <li class="flex gap-2"><span class="font-semibold text-green-ink">01</span>Review your profile</li>
+                <li class="flex gap-2"><span class="font-semibold text-green-ink">02</span>Choose your opportunity</li>
+                <li class="flex gap-2"><span class="font-semibold text-green-ink">03</span>Generate your CV</li>
+                <li class="flex gap-2"><span class="font-semibold text-green-ink">04</span>Review and export</li>
+              </ol>
+            </section>
           </aside>
-        }
-      </div>
-    </div>
+        </div>
+      }
+    </main>
   `,
 })
 export class Start {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly clerk = inject(ClerkService, { optional: true });
   private readonly profiles = inject(ProfileStore);
   private filled = false;
 
-  protected readonly steps = ['Situation', 'Notes', 'Job'] as const;
-  protected readonly step = signal(1);
-  protected readonly path = signal('');
+  protected readonly templates = cvTemplates;
+
+  protected readonly profileLoading = signal(true);
+  protected readonly profileError = signal('');
+  protected readonly hasSavedProfile = signal(false);
+  protected readonly editingProfile = signal(true);
+
   protected readonly fullName = signal('');
   protected readonly email = signal('');
+  protected readonly phone = signal('');
   protected readonly location = signal('');
+  protected readonly headline = signal('');
   protected readonly targetRole = signal('');
+  protected readonly path = signal('');
   protected readonly notes = signal('');
+  protected readonly company = signal('');
   protected readonly job = signal('');
-  protected readonly tried = signal(false);
+  protected readonly mode = signal<'tailored' | 'general'>('tailored');
 
-  protected readonly templateId = toSignal(
-    this.route.queryParamMap.pipe(map((params) => params.get('template') || 'professional')),
-    { initialValue: 'professional' },
+  private readonly queryTemplate = toSignal(
+    this.route.queryParamMap.pipe(map((params) => params.get('template'))),
+    { initialValue: null as string | null },
   );
+  private readonly pickedTemplate = signal<string | null>(null);
 
-  protected readonly paths: readonly PathOption[] = [
-    {
-      id: 'student',
-      label: 'Student or attachment',
-      hint: 'School, projects, and learning come first. A job is not required.',
-      icon: 'study',
-    },
-    {
-      id: 'graduate',
-      label: 'Recent graduate',
-      hint: 'Your qualification comes first, plus any work you can describe honestly.',
-      icon: 'grad',
-    },
-    {
-      id: 'professional',
-      label: 'Working professional',
-      hint: 'The jobs you have actually held come first.',
-      icon: 'work',
-    },
-    {
-      id: 'change',
-      label: 'Changing careers',
-      hint: 'Skills that carry over come first. Do not invent a history you do not have.',
-      icon: 'change',
-    },
-  ];
+  protected readonly templateId = computed(() => {
+    const wanted = this.pickedTemplate() ?? this.queryTemplate();
+    const match =
+      this.templates.find((item) => item.id === wanted) ??
+      this.templates.find((item) => item.id === 'professional') ??
+      this.templates[0];
+    return match?.id ?? 'professional';
+  });
 
-  protected readonly canContinue = computed(() => this.fullName().trim().length > 1 && this.notes().trim().length > 1);
-  protected readonly notesMissing = computed(() => this.tried() && !this.canContinue());
-  protected readonly contact = computed(() =>
-    [this.email().trim(), this.location().trim()].filter(Boolean).join(' · '),
-  );
   protected readonly layoutName = computed(
-    () => cvTemplates.find((item) => item.id === this.templateId())?.name ?? 'The Professional',
+    () => this.templates.find((item) => item.id === this.templateId())?.name ?? 'The Professional',
   );
+
+  protected readonly contact = computed(() =>
+    [this.email().trim(), this.phone().trim(), this.location().trim()].filter(Boolean).join(' · '),
+  );
+
+  protected readonly initials = computed(
+    () =>
+      this.fullName()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toUpperCase())
+        .join('') || 'V',
+  );
+
+  protected readonly draftRole = computed(() =>
+    this.mode() === 'tailored' && this.targetRole().trim() ? this.targetRole() : this.headline(),
+  );
+
   protected readonly facts = computed(() =>
     [
       `Name: ${this.fullName().trim()}`,
       this.email().trim() ? `Email: ${this.email().trim()}` : '',
+      this.phone().trim() ? `Phone: ${this.phone().trim()}` : '',
       this.location().trim() ? `Location: ${this.location().trim()}` : '',
-      this.targetRole().trim() ? `Target role: ${this.targetRole().trim()}` : '',
-      `Focus: ${this.path()}`,
+      this.headline().trim() ? `Headline: ${this.headline().trim()}` : '',
+      this.mode() === 'tailored' && this.targetRole().trim() ? `Target role: ${this.targetRole().trim()}` : '',
+      this.mode() === 'tailored' && this.company().trim() ? `Target company: ${this.company().trim()}` : '',
+      this.path().trim() ? `Career stage: ${this.path().trim()}` : '',
       this.notes().trim(),
     ]
       .filter(Boolean)
       .join('\n'),
   );
 
+  protected readonly validationMessage = computed(() => {
+    if (this.fullName().trim().length < 2) {
+      return 'Add your full name before generating your CV.';
+    }
+
+    if (this.notes().trim().length < 10) {
+      return 'Add some information about your education, experience, skills or projects before generating your CV.';
+    }
+
+    return '';
+  });
+
   constructor() {
     effect(() => {
-      const user = this.clerk?.user();
-      if (!this.clerk?.isLoaded() || !user || this.filled) {
+      const loaded = this.clerk?.isLoaded();
+
+      if (this.clerk && !loaded) {
         return;
       }
+
+      if (this.filled) {
+        return;
+      }
+
       this.filled = true;
-      void this.prefill(user.id, user.firstName ?? '', user.lastName ?? '', user.primaryEmailAddress?.emailAddress ?? '');
+
+      const user = this.clerk?.user();
+
+      if (!user) {
+        this.profileLoading.set(false);
+        this.editingProfile.set(true);
+        return;
+      }
+
+      const id = user.id;
+      const first = user.firstName ?? '';
+      const last = user.lastName ?? '';
+      const email = user.primaryEmailAddress?.emailAddress ?? '';
+
+      untracked(() => void this.prefill(id, first, last, email));
     });
   }
 
-  protected text(event: Event): string {
-    return (event.target as HTMLTextAreaElement).value;
-  }
-
-  protected jump(target: number): void {
-    if (target >= 1 && target < this.step()) {
-      this.step.set(target);
-    }
-  }
-
-  protected goJob(): void {
-    this.tried.set(true);
-    if (!this.canContinue()) {
-      return;
-    }
-    this.step.set(3);
+  protected selectTemplate(id: string): void {
+    this.pickedTemplate.set(id);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { template: id },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   private async prefill(userId: string, first: string, last: string, email: string): Promise<void> {
-    const saved = await this.profiles.load(userId).catch(() => null);
-    if (!saved) {
-      if (!this.fullName()) {
-        this.fullName.set([first, last].filter(Boolean).join(' '));
-      }
-      if (!this.email()) {
+    const accountName = [first, last].filter(Boolean).join(' ');
+
+    try {
+      const saved = await this.profiles.load(userId);
+
+      if (saved) {
+        this.hasSavedProfile.set(true);
+        this.editingProfile.set(false);
+
+        this.fullName.set(displayName(saved) || accountName);
+        this.email.set(saved.email || email);
+        this.location.set(saved.location || '');
+        this.headline.set(saved.targetRole || '');
+        this.notes.set(saved.summary || '');
+
+        const label = situationLabel(saved.situation);
+
+        if (label) {
+          this.path.set(label);
+        }
+      } else {
+        this.fullName.set(accountName);
         this.email.set(email);
+        this.editingProfile.set(true);
       }
-      return;
-    }
-    this.fullName.set(displayName(saved) || this.fullName());
-    this.email.set(saved.email || email);
-    this.location.set(saved.location);
-    this.targetRole.set(saved.targetRole);
-    this.notes.set(saved.summary);
-    const label = situationLabel(saved.situation);
-    if (label) {
-      this.path.set(label);
+    } catch {
+      this.fullName.set(accountName);
+      this.email.set(email);
+      this.editingProfile.set(true);
+      this.profileError.set('We could not load your saved profile. You can still fill in your details below.');
+    } finally {
+      this.profileLoading.set(false);
     }
   }
 }
